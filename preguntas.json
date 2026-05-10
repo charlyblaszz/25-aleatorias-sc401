@@ -1,0 +1,1469 @@
+[
+  {
+  "id": 1,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5. La suscripción contiene 500 dispositivos Windows que están incorporados (onboarded) a Microsoft Purview.\nNecesitas evitar que los usuarios compartan información confidencial con sitios web de inteligencia artificial generativa de terceros.\n\n¿Qué solución de Microsoft Purview deberías usar?",
+  "opciones": {
+    "A": "Prevención de pérdida de datos",
+    "B": "Administración de riesgos internos",
+    "C": "Protección de la información",
+    "D": "Barreras de información"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Consideraciones de DSPM for AI para administrar la seguridad de los datos y las protecciones de cumplimiento para las interacciones con inteligencia artificial.\n\nPara evitar que los usuarios compartan información confidencial con sitios web de inteligencia artificial generativa de terceros cuando los dispositivos Windows están incorporados a Microsoft Purview, puedes configurar directivas de Prevención de pérdida de datos (DLP). Estas directivas te permiten restringir el acceso a dominios de servicios específicos y bloquear la carga de archivos o el uso compartido de datos confidenciales con dichos dominios."
+},{
+  "id": 2,
+  "pregunta": "Estás planeando una solución de prevención de pérdida de datos (DLP) que se aplicará a equipos cliente con Windows.\n\nNecesitas asegurarte de que cuando los usuarios intenten copiar un archivo que contiene información confidencial a un dispositivo de almacenamiento USB, se cumplan los siguientes requisitos:\n\n• Si los usuarios son miembros de un grupo llamado Group1, se les debe permitir copiar el archivo y se debe registrar un evento en el registro de auditoría.\n• Todos los demás usuarios deben ser bloqueados para copiar el archivo.\n\n¿Qué deberías crear?",
+  "opciones": {
+    "A": "una directiva DLP que contenga una regla DLP",
+    "B": "una directiva DLP que contenga dos reglas DLP",
+    "C": "dos directivas DLP que contengan cada una una regla DLP"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Para cumplir con los requisitos, necesitas una directiva DLP con dos reglas DLP independientes para manejar las distintas condiciones:\n\n1. Primera regla DLP (para miembros de Group1): si el usuario es miembro de Group1 e intenta copiar un archivo con datos confidenciales a un dispositivo de almacenamiento USB, se permite la copia del archivo, pero se registra el evento en el registro de auditoría.\n\n2. Segunda regla DLP (para todos los demás usuarios): si cualquier usuario que NO pertenece a Group1 intenta copiar un archivo con datos confidenciales a un dispositivo de almacenamiento USB, se bloquea la transferencia del archivo."
+},{
+  "id": 3,
+  "pregunta": "Tu empresa tiene un tenant de Microsoft 365.\n\nLa empresa realiza evaluaciones anuales de empleados. Los resultados de la evaluación se registran en un documento llamado AssessmentTemplate.docx que se crea mediante una plantilla de Microsoft Word. Las copias de las evaluaciones de los empleados se envían a los empleados y a sus gerentes.\n\nLas copias de las evaluaciones se almacenan en buzones, sitios de Microsoft SharePoint Online y carpetas de OneDrive. Además, una copia de cada evaluación se almacena en una carpeta de SharePoint Online llamada Assessments.\n\nNecesitas crear una directiva de prevención de pérdida de datos (DLP) que evite que las evaluaciones de los empleados se envíen por correo electrónico a usuarios externos. Usarás una huella digital de documentos para identificar los documentos de evaluación. La solución debe minimizar el esfuerzo.\n\n¿Qué deberías incluir en la solución?",
+  "opciones": {
+    "A": "Crear una huella digital de AssessmentTemplate.docx.",
+    "B": "Crear un tipo de información confidencial que use Exact Data Match (EDM).",
+    "C": "Importar 100 documentos de ejemplo desde la carpeta Assessments a una carpeta semilla.",
+    "D": "Crear una huella digital de 100 documentos de ejemplo en la carpeta Assessments."
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Dado que todas las evaluaciones de empleados siguen una plantilla específica (AssessmentTemplate.docx), la mejor manera de identificar estos documentos para la Prevención de Pérdida de Datos (DLP) es crear una huella digital del documento a partir de dicha plantilla.\n\nLa huella digital de documentos permite que las directivas DLP de Microsoft 365 reconozcan documentos según su estructura y formato, incluso cuando el contenido interno varíe (como diferentes nombres de empleados y resultados). Al crear una huella digital de AssessmentTemplate.docx, cualquier copia derivada de esa plantilla será detectada automáticamente por la directiva DLP y se bloqueará su envío por correo electrónico a usuarios externos."
+},
+{
+  "id": 4,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nPlaneas crear un clasificador de coincidencia exacta de datos (Exact Data Match, EDM) llamado EDM1.\n\nNecesitas otorgar permisos para aplicar hash y cargar la tabla de origen de información confidencial para EDM1.\n\n¿Qué deberías crear primero?",
+  "opciones": {
+    "A": "un grupo de Microsoft 365 llamado EDM_DataUploaders",
+    "B": "una aplicación empresarial de Microsoft Entra llamada EDM_DataUploaders",
+    "C": "un registro de aplicación de Microsoft Entra llamado EDM_DataUploaders",
+    "D": "un grupo de roles de Microsoft Purview llamado EDM_DataUploaders",
+    "E": "un grupo de seguridad llamado EDM_DataUploaders"
+  },
+  "respuestaCorrecta": "E",
+  "explicacion": "Para usar Exact Data Match (EDM) en Microsoft Purview, primero debes crear un grupo de seguridad que se utilizará para conceder permisos a los usuarios responsables de aplicar hash y cargar la tabla de origen de información confidencial.\n\nMicrosoft Purview requiere un grupo de seguridad específico para administrar quién puede cargar y administrar los datos usados por los tipos de información confidencial de EDM.\n\nPasos generales:\n1. Como administrador global, crear un grupo de seguridad llamado EDM_DataUploaders.\n2. Agregar uno o más usuarios al grupo EDM_DataUploaders. Estos usuarios serán los responsables de administrar la base de datos de información confidencial."
+},{
+  "id": 5,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un clasificador entrenable llamado Trainable1.\n\nPlaneas crear los siguientes elementos:\n\nLabel1: etiqueta de sensibilidad\nLabel2: etiqueta de retención\nPolicy1: directiva de etiqueta de retención\nDLP1: directiva de prevención de pérdida de datos (DLP)\n\n¿Qué elementos pueden usar Trainable1?",
+  "opciones": {
+    "A": "Solo Label2",
+    "B": "Solo Label1 y Label2",
+    "C": "Solo Label1 y Policy1",
+    "D": "Solo Label2, Policy1 y DLP1",
+    "E": "Label1, Label2, Policy1 y DLP1"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Un clasificador entrenable en Microsoft Purview se usa para identificar y clasificar automáticamente datos no estructurados.\n\nLos clasificadores entrenables se pueden usar con:\n• Etiquetas de retención (Label2)\n• Directivas de etiquetas de retención (Policy1)\n• Directivas de prevención de pérdida de datos (DLP1)\n\nNo se pueden usar directamente con etiquetas de sensibilidad."
+},{
+  "id": 6,
+  "tipo": "yesno",
+  "pregunta": "Para cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "6.1",
+      "texto": "Summary1 tiene una etiqueta de sensibilidad aplicada.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "6.2",
+      "texto": "Summary2 tiene una etiqueta de sensibilidad aplicada.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "6.3",
+      "texto": "Summary3 tiene una etiqueta de sensibilidad aplicada.",
+      "respuestaCorrecta": "Sí"
+    }
+  ]
+},{
+  "id": 7,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que contiene dispositivos incorporados a Microsoft Defender for Endpoint como se muestra en la siguiente tabla:\n\nNombre | Tipo\nDevice1 | Windows 11\nDevice2 | iOS\nDevice3 | macOS\n\nPlaneas comenzar a usar Microsoft 365 Endpoint data loss protection (Endpoint DLP).\n\n¿Qué dispositivos admiten Endpoint DLP?",
+  "opciones": {
+    "A": "Solo Device1",
+    "B": "Solo Device1 y Device2",
+    "C": "Solo Device1 y Device3",
+    "D": "Solo Device1, Device2 y Device3"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Microsoft 365 Endpoint data loss prevention (Endpoint DLP) es compatible con Windows 11 y macOS. No es compatible con dispositivos iOS para Endpoint DLP.\n\nWindows 11: Endpoint DLP está integrado de forma nativa con Windows 10 y Windows 11 (ediciones Enterprise y Professional). Permite una supervisión y control completos de las actividades de datos confidenciales en estos dispositivos.\n\nmacOS: La funcionalidad de Endpoint DLP se ha extendido a dispositivos macOS, admitiendo las tres versiones principales más recientes. Esto proporciona capacidades de protección similares a las disponibles en los endpoints Windows.\n\niOS: Microsoft 365 Endpoint DLP actualmente no admite la plataforma iOS mediante el mismo mecanismo de Endpoint DLP usado para Windows y macOS. Los controles DLP para plataformas móviles se gestionan mediante otros métodos, como Mobile Application Management (MAM) o las capacidades de protección contra amenazas móviles de Microsoft Defender for Endpoint, pero no a través del agente o servicio directo de Endpoint DLP."
+},{
+  "id": 8,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5.\n\nNecesitas agregar un nuevo diccionario de palabras clave.\n\n¿Qué deberías crear?",
+  "opciones": {
+    "A": "un clasificador entrenable",
+    "B": "una directiva de retención",
+    "C": "una etiqueta de sensibilidad",
+    "D": "un tipo de información confidencial"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para agregar un nuevo diccionario de palabras clave en Microsoft Purview Data Loss Prevention (DLP), debes crear un Tipo de información confidencial (Sensitive Information Type, SIT).\n\nLos Tipos de información confidencial (SIT) permiten definir reglas de detección personalizadas, incluidos diccionarios de palabras clave, expresiones regulares y funciones para identificar contenido confidencial en correos electrónicos, documentos y otras ubicaciones de Microsoft 365.\n\nUn diccionario de palabras clave es una lista de palabras o frases predefinidas que Microsoft Purview puede usar para identificar y clasificar contenido dentro de las directivas DLP.\n\nPasos generales para agregar un diccionario de palabras clave:\n1. Ir al portal de cumplimiento de Microsoft Purview.\n2. Navegar a Clasificación de datos > Tipos de información confidencial.\n3. Crear un nuevo tipo de información confidencial.\n4. Agregar un diccionario de palabras clave.\n5. Guardar y usar el tipo de información confidencial en una directiva DLP."
+},{
+  "id": 9,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nNecesitas supervisar los prompts y las respuestas de Microsoft 365 Copilot de los usuarios para contenido que haya sido identificado por el clasificador entrenable Protected Materials.\n\n¿Qué tipo de directiva deberías crear?",
+  "opciones": {
+    "A": "cumplimiento de comunicaciones",
+    "B": "prevención de pérdida de datos (DLP)",
+    "C": "administración de riesgos internos",
+    "D": "retención"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para supervisar los prompts y las respuestas de Microsoft 365 Copilot que coincidan con el clasificador entrenable \"Protected Materials\", debes usar una directiva de Cumplimiento de comunicaciones (Communication compliance).\n\nEl clasificador \"Protected Materials\" es un modelo integrado y preentrenado en Microsoft Purview que analiza las salidas de modelos de lenguaje grande (LLM) para identificar y marcar texto con derechos de autor conocidos o código propietario.\n\nLa configuración se puede realizar creando una directiva de Cumplimiento de comunicaciones en el portal de Microsoft Purview. La forma más sencilla es usar la plantilla integrada \"Detect Microsoft Copilot interactions\", que incluye automáticamente los clasificadores entrenables \"Protected Materials\" y \"Prompt Shields\" como condiciones.\n\nAlternativamente, también puedes crear una directiva personalizada de Cumplimiento de comunicaciones y agregar manualmente la condición \"El contenido coincide con clasificadores entrenables\" y luego seleccionar \"Protected Materials\"."
+},{
+  "id": 10,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5.\n\nCreas una directiva de prevención de pérdida de datos (DLP).\n\nNecesitas asegurarte de que la directiva proteja documentos en sesiones de chat de Microsoft Teams.\n\n¿Qué ubicación debes habilitar en la directiva?",
+  "opciones": {
+    "A": "sitios de SharePoint",
+    "B": "mensajes de chat y canal de Teams",
+    "C": "correo electrónico de Exchange",
+    "D": "cuentas de OneDrive"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Los archivos compartidos en chats de Microsoft Teams se almacenan físicamente en OneDrive del remitente.\n\nPor lo tanto, para proteger documentos compartidos en sesiones de chat de Teams mediante una directiva DLP, debes habilitar la ubicación Cuentas de OneDrive.\n\nLa ubicación \"Mensajes de chat y canal de Teams\" protege el contenido del mensaje (texto), pero no los archivos adjuntos.\n\nSharePoint se utiliza para archivos compartidos en canales de Teams, no en chats privados.\n\nPor ello, la opción correcta es:\n✅ D. cuentas de OneDrive"
+},{
+  "id": 11,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un usuario llamado User1.\n\nImplementas Microsoft Purview Data Security Posture Management for AI (DSPM for AI).\n\nNecesitas asegurarte de que User1 pueda verificar el estado de auditoría de la suscripción. La solución debe seguir el principio de privilegio mínimo.\n\n¿A qué grupo de roles debes agregar a User1?",
+  "opciones": {
+    "A": "Lector de seguridad",
+    "B": "Analistas de administración de riesgos internos",
+    "C": "Investigadores de administración de riesgos internos",
+    "D": "Administración de la organización de solo lectura para Microsoft Exchange Online"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para permitir que un usuario verifique el estado de auditoría en Microsoft Purview y DSPM for AI siguiendo el principio de privilegio mínimo, se debe asignar el grupo de roles 'Administración de la organización de solo lectura para Microsoft Exchange Online'.\n\nEste grupo proporciona acceso de solo lectura a configuraciones organizacionales necesarias para revisar el estado de auditoría sin otorgar permisos administrativos excesivos.\n\nLas otras opciones otorgan permisos que no están relacionados directamente con la visualización del estado de auditoría o conceden más privilegios de los necesarios."
+},
+{
+  "id": 12,
+  "pregunta": "Tienes una suscripción de Microsoft 365 que contiene dos sitios de Microsoft SharePoint Online llamados Site1 y Site2.\n\nPlaneas usar directivas para cumplir con los siguientes requisitos:\n\n• Agregar una marca de agua de Confidencial a un documento si el documento contiene las palabras Project1 o Project2.\n• Retener un documento durante siete años si el documento contiene información de tarjetas de crédito.\n• Agregar una marca de agua de Uso interno solamente a todos los documentos almacenados en Site2.\n• Agregar una marca de agua de Confidencial a todos los documentos almacenados en Site1.\n\nNecesitas recomendar el número mínimo de tipos de información confidencial requeridos.\n\n¿Cuántos tipos de información confidencial deberías recomendar?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Se requieren un mínimo de tres tipos de información confidencial para cumplir con los requisitos:\n\n1. Un tipo de información confidencial basado en palabras clave para detectar Project1 o Project2 y aplicar la marca de agua de Confidencial.\n2. Un tipo de información confidencial existente para detectar información de tarjetas de crédito y aplicar la directiva de retención de siete años.\n3. Un tipo de información confidencial para aplicar la marca de agua de Uso interno solamente en los documentos almacenados en Site2.\n\nLa misma marca de agua de Confidencial se puede reutilizar para aplicar a todos los documentos almacenados en Site1, por lo que no se requiere un tipo de información confidencial adicional.\n\nPor lo tanto, la respuesta correcta es:\n✅ C. 3"
+},{
+  "id": 13,
+  "pregunta": "Planeas implementar Microsoft Purview Advanced Message Encryption.\n\nNecesitas asegurarte de que los correos electrónicos cifrados enviados a destinatarios externos expiren después de siete días.\n\n¿Qué deberías crear primero?",
+  "opciones": {
+    "A": "una regla de flujo de correo",
+    "B": "un certificado X.509 versión 3",
+    "C": "una plantilla personalizada de marca",
+    "D": "un dominio remoto en Microsoft Exchange",
+    "E": "un conector en Microsoft Exchange"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para garantizar que los correos electrónicos cifrados enviados a destinatarios externos expiren después de siete días al utilizar Microsoft Purview Advanced Message Encryption, primero debes crear una plantilla personalizada de marca.\n\nLa expiración de mensajes para destinatarios externos que acceden a correos cifrados mediante el portal de Office Message Encryption (OME) se configura a través de una plantilla personalizada de marca. Esta plantilla permite definir el número de días antes de que el mensaje expire.\n\nLa configuración se realiza mediante PowerShell usando el cmdlet New-OMEConfiguration, donde se especifica el parámetro ExternalMailExpiryInDays.\n\nLas reglas de flujo de correo, certificados, dominios remotos o conectores no permiten configurar directamente la expiración de mensajes cifrados para destinatarios externos."
+},{
+  "id": 14,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un usuario llamado User1.\n\nNecesitas asegurarte de que todos los mensajes de correo electrónico que contienen archivos adjuntos se cifren automáticamente mediante Microsoft Purview Message Encryption.\n\n¿Qué deberías crear?",
+  "opciones": {
+    "A": "una regla de flujo de correo",
+    "B": "una etiqueta de sensibilidad",
+    "C": "una directiva de prevención de pérdida de datos (DLP)",
+    "D": "un segmento de barrera de información"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para aplicar Microsoft Purview Message Encryption de forma automática a los mensajes de correo electrónico que contienen archivos adjuntos, se deben usar reglas de flujo de correo (mail flow rules) en Exchange Online.\n\nLas reglas de flujo de correo permiten definir condiciones específicas, como la presencia de archivos adjuntos, y aplicar acciones como el cifrado antes de que el mensaje se envíe.\n\nLas etiquetas de sensibilidad y las directivas DLP no cifran automáticamente los mensajes basándose únicamente en la existencia de archivos adjuntos, y los segmentos de barrera de información no se usan para cifrado de correo electrónico.\n\nPor lo tanto, la respuesta correcta es:\n✅ A. una regla de flujo de correo"
+},{
+  "id": 15,
+  "pregunta": "Necesitas crear una directiva de retención para eliminar contenido después de siete años en las siguientes ubicaciones:\n\n• Correo electrónico de Exchange Online\n• Sitios de SharePoint Online\n• Cuentas de OneDrive\n• Grupos de Microsoft 365\n• Mensajes de canal de Teams\n• Chats de Teams\n\n¿Cuál es el número mínimo de directivas de retención que debes crear?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "En Microsoft Purview, las ubicaciones de retención se agrupan de la siguiente manera:\n\n• Exchange Online, SharePoint Online, OneDrive y Grupos de Microsoft 365 pueden cubrirse con una sola directiva de retención.\n• Los mensajes de Teams (chats y canales) requieren una directiva de retención independiente.\n\nPor lo tanto, el número mínimo de directivas de retención necesarias es dos."
+},{
+  "id": 16,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5. La suscripción contiene 500 dispositivos que están incorporados a Microsoft Purview.\n\nSeleccionas Activar Microsoft Purview Audit.\n\nNecesitas asegurarte de que puedes realizar el seguimiento de las interacciones entre los usuarios y los sitios web de inteligencia artificial generativa.\n\n¿Qué deberías implementar en los dispositivos?",
+  "opciones": {
+    "A": "la extensión de navegador de Microsoft Purview",
+    "B": "el cliente de Microsoft Purview Information Protection",
+    "C": "la extensión de protección del navegador Microsoft Defender",
+    "D": "Endpoint analytics"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para realizar el seguimiento de las interacciones entre los usuarios y los sitios web de inteligencia artificial generativa mediante Microsoft Purview Audit, debes implementar la extensión de navegador de Microsoft Purview en los dispositivos.\n\nEsta extensión permite registrar las actividades de los usuarios en aplicaciones basadas en navegador, incluidas herramientas de inteligencia artificial generativa como ChatGPT, Microsoft Copilot y otras plataformas similares.\n\nLa extensión de Microsoft Purview proporciona visibilidad de las actividades realizadas en el navegador, lo que permite garantizar el cumplimiento y la gestión de riesgos dentro de Microsoft Purview. Es compatible con navegadores como Microsoft Edge y Google Chrome y permite rastrear y auditar las interacciones de los usuarios."
+},{
+  "id": 17,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un dispositivo con Windows 11 llamado Device1 y tres usuarios llamados User1, User2 y User3.\n\nPlaneas implementar Azure Information Protection (AIP) y el cliente de Microsoft Purview Information Protection en Device1.\n\nNecesitas asegurarte de que los usuarios puedan realizar las siguientes acciones en Device1 como parte de la implementación planeada:\n\n• User1 probará la funcionalidad del cliente.\n• User2 instalará y configurará el conector de Microsoft Rights Management.\n• User3 se configurará como la cuenta de servicio para el escáner de protección de la información.\n\nLa solución debe maximizar la seguridad del proceso de inicio de sesión para los usuarios.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Excluir a User1 y User2 de la autenticación multifactor (MFA).",
+    "B": "Habilitar autenticación sin contraseña para User2 y User3.",
+    "C": "Excluir a User2 y User3 de la autenticación multifactor (MFA).",
+    "D": "Habilitar autenticación con passkey (FIDO2) para User1, User2 y User3."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "El conector de Rights Management y el escáner de Microsoft Purview Information Protection no admiten autenticación multifactor (MFA).\n\nPor lo tanto, para que la implementación funcione correctamente:\n• El usuario que instala y configura el conector (User2) no debe requerir MFA.\n• La cuenta de servicio que ejecuta el escáner (User3) tampoco debe requerir MFA.\n\nAl excluir únicamente a User2 y User3 de MFA y mantener MFA habilitado para User1, se maximiza la seguridad general del proceso de inicio de sesión mientras se cumplen los requisitos técnicos de la solución.\n\nPor ello, la respuesta correcta es:\n✅ C. Excluir a User2 y User3 de la autenticación multifactor (MFA)."
+},{
+  "id": 18,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nCreas una directiva de prevención de pérdida de datos (DLP) y seleccionas Usar notificaciones para informar a los usuarios y ayudarlos a educarse sobre el uso adecuado de la información confidencial.\n\n¿Qué aplicaciones mostrarán la sugerencia de directiva (policy tip)?",
+  "opciones": {
+    "A": "Solo Outlook en la web",
+    "B": "Solo Outlook Win32",
+    "C": "Solo Outlook para iOS y Android",
+    "D": "Outlook en la web y Outlook Win32 solamente",
+    "E": "Outlook Win32 y Outlook para iOS y Android solamente",
+    "F": "Outlook en la web, Outlook Win32 y Outlook para iOS y Android"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Las sugerencias de directiva (policy tips) de DLP se muestran cuando un usuario redacta un correo electrónico en Outlook en la web y en Outlook Win32 (Outlook 2013 y versiones posteriores), siempre que el contenido coincida con una regla de una directiva DLP que use notificaciones.\n\nLas sugerencias aparecen en la parte superior del mensaje, encima de los destinatarios, mientras se redacta el correo.\n\nOutlook móvil (iOS y Android) y Outlook para Mac no admiten sugerencias de directiva DLP.\n\nPor lo tanto, la respuesta correcta es:\n✅ D. Outlook en la web y Outlook Win32 solamente"
+},{
+  "id": 19,
+  "pregunta": "Tienes un tenant de Microsoft 365.\n\nCreas lo siguiente:\n• Una etiqueta de sensibilidad\n• Una directiva de etiquetado automático\n\nNecesitas asegurarte de que la etiqueta de sensibilidad se aplique a todos los datos detectados por la directiva de etiquetado automático.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Ejecutar el cmdlet Enable-TransportRule",
+    "B": "Habilitar la administración de riesgos internos",
+    "C": "Crear un clasificador entrenable",
+    "D": "Ejecutar la directiva en modo de simulación"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Antes de aplicar una directiva de etiquetado automático en modo de producción, Microsoft Purview requiere que primero se ejecute la directiva en modo de simulación.\n\nEl modo de simulación permite validar qué datos serían etiquetados por la directiva sin aplicar cambios reales, lo que ayuda a confirmar que la lógica y los criterios de detección son correctos y evita la aplicación incorrecta de etiquetas.\n\nUna vez completada y revisada la simulación, la directiva puede cambiarse a modo Activo para aplicar automáticamente la etiqueta de sensibilidad a todos los datos detectados."
+},
+{
+  "id": 20,
+  "pregunta": "Al final de un proyecto, cargas documentos del proyecto a una biblioteca de Microsoft SharePoint Online que contiene muchos archivos. A continuación se muestra un ejemplo de los nombres de archivo de los documentos del proyecto:\n\n• aei_AA989.docx\n• bci_WS098.docx\n• cei_DF112.docx\n• ebc_QQ454.docx\n• ecc_BB565.docx\n\nTodos los documentos que usan este formato de nombres deben etiquetarse como Project Documents.\n\nNecesitas crear una directiva de etiquetado automático de retención.\n\n¿Qué deberías usar para identificar los archivos?",
+  "opciones": {
+    "A": "una etiqueta de retención",
+    "B": "un clasificador entrenable",
+    "C": "un tipo de información confidencial"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para identificar automáticamente archivos en función de un patrón específico en el nombre del archivo, debes usar un Tipo de información confidencial (Sensitive Information Type).\n\nLos tipos de información confidencial permiten usar expresiones regulares, patrones y reglas personalizadas para detectar contenido, incluidos patrones en nombres de archivo, lo que los hace adecuados para escenarios de etiquetado automático de retención.\n\nLas etiquetas de retención no se usan para identificar contenido, y los clasificadores entrenables se basan en el contenido semántico de los documentos, no en el formato del nombre del archivo.\n\nPor lo tanto, la opción correcta es:\n✅ C. un tipo de información confidencial"
+},{
+  "id": 21,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas revisar un informe de uso de Microsoft 365 Copilot.\n\n¿Desde dónde deberías revisar el informe?",
+  "opciones": {
+    "A": "Protección de la información en el portal de Microsoft Purview",
+    "B": "el centro de administración de Microsoft 365",
+    "C": "DSPM for AI en el portal de Microsoft Purview",
+    "D": "el portal de Microsoft Defender"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para revisar un informe de uso de Microsoft 365 Copilot, debes usar Data Security Posture Management for AI (DSPM for AI) en el portal de Microsoft Purview.\n\nDSPM for AI proporciona visibilidad e información sobre actividades relacionadas con inteligencia artificial, incluido el uso de Copilot, evaluaciones de riesgo y el estado de la postura de seguridad de los datos asociados a interacciones de IA dentro de Microsoft 365.\n\nPor ello, la respuesta correcta es:\n✅ C. DSPM for AI en el portal de Microsoft Purview"
+},
+  {
+    "id": 22,
+    "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas crear una directiva de Microsoft Defender for Cloud Apps que detecte infracciones de prevención de pérdida de datos (DLP).\n\n¿Qué deberías crear?",
+    "opciones": {
+      "A": "una directiva de acceso",
+      "B": "una directiva de actividad",
+      "C": "una directiva de archivos",
+      "D": "una directiva de sesión"
+    },
+    "respuestaCorrecta": "C",
+    "explicacion": "Para detectar infracciones de prevención de pérdida de datos (DLP) en Microsoft Defender for Cloud Apps, debes crear una directiva de archivos (File policy).\n\nLas directivas de archivos permiten inspeccionar y evaluar archivos almacenados en aplicaciones en la nube utilizando el servicio de clasificación de datos para identificar información confidencial. Estas directivas se usan específicamente para detectar archivos que infringen las reglas de DLP y pueden generar alertas o aplicar acciones de gobernanza como poner archivos en cuarentena.\n\nLas directivas de acceso y sesión se utilizan para controlar sesiones de usuario en tiempo real, y las directivas de actividad supervisan acciones realizadas por usuarios, pero no están diseñadas específicamente para detectar contenido confidencial dentro de archivos.\n\nPor lo tanto, la respuesta correcta es:\n✅ C. una directiva,"
+  },{
+  "id": 23,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un sitio de Microsoft SharePoint Online llamado Site1.\n\nNecesitas implementar la administración del ciclo de vida de datos de Microsoft Purview.\n\n¿Qué deberías crear primero?",
+  "opciones": {
+    "A": "una directiva de etiqueta de sensibilidad",
+    "B": "una directiva de prevención de pérdida de datos (DLP)",
+    "C": "una directiva de etiquetado automático",
+    "D": "una etiqueta de retención"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para implementar la administración del ciclo de vida de datos de Microsoft Purview en SharePoint Online (Site1), primero debes crear una etiqueta de retención.\n\nLas etiquetas de retención definen cuánto tiempo se debe conservar el contenido y qué acción se debe realizar al final del período de retención (por ejemplo, eliminar el contenido o iniciar una revisión).\n\nDespués de crear la etiqueta de retención, puedes crear y configurar directivas de etiquetas para aplicar dicha etiqueta a Site1 u otras ubicaciones como Exchange, OneDrive y Teams.\n\nPor lo tanto, la respuesta correcta es:\n✅ D. una etiqueta de retención"
+},{
+  "id": 24,
+  "pregunta": "Necesitas cumplir con el requisito de retención para los datos de Microsoft 365 de los usuarios.\n\n¿Cuál es el número mínimo de directivas de retención necesarias para lograr el objetivo?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4",
+    "E": "6"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "El requisito indica que todos los datos de Microsoft 365 de los usuarios deben conservarse durante al menos un año.\n\nLos datos de usuario se almacenan en las siguientes ubicaciones:\n• Sitios de SharePoint Online\n• Cuentas de OneDrive\n• Correo electrónico de Exchange\n• Carpetas públicas de Exchange\n• Chats de Teams\n• Mensajes de canal de Teams\n\nEstas ubicaciones se agrupan en dos categorías principales:\n\n1) Datos de Exchange (correo electrónico y carpetas públicas)\n2) Datos de SharePoint, OneDrive y Teams\n\nEn Microsoft Purview, una sola directiva de retención puede cubrir SharePoint Online, OneDrive y Microsoft Teams, mientras que los datos de Exchange requieren su propia directiva.\n\nPor lo tanto, se necesitan como mínimo dos directivas de retención para cumplir el requisito.\n\n✅ Respuesta correcta: B. 2"
+},{
+  "id": 25,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un canal de Microsoft Teams llamado Channel1. Channel1 contiene documentos de investigación y desarrollo.\n\nPlaneas implementar Microsoft 365 Copilot para la suscripción.\n\nNecesitas evitar que el contenido de los archivos almacenados en Channel1 se incluya en las respuestas generadas por Copilot y se muestre a usuarios no autorizados.\n\n¿Qué deberías usar?",
+  "opciones": {
+    "A": "prevención de pérdida de datos (DLP)",
+    "B": "administración de riesgos internos de Microsoft Purview",
+    "C": "barreras de información (IBs) de Microsoft Purview",
+    "D": "etiquetas de sensibilidad"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para evitar que el contenido de los archivos almacenados en Channel1 se incluya en las respuestas de Microsoft 365 Copilot y asegurarte de que los usuarios no autorizados no puedan acceder a ellos, debes usar etiquetas de sensibilidad de Microsoft Purview.\n\nLas etiquetas de sensibilidad permiten clasificar, proteger y restringir el acceso a archivos confidenciales mediante cifrado y control de permisos.\n\nMicrosoft 365 Copilot respeta las etiquetas de sensibilidad. Esto significa que, si un archivo tiene una etiqueta que restringe el acceso, Copilot no utilizará ese contenido para generar respuestas para usuarios que no estén autorizados.\n\nPor ello, la opción correcta es:\n✅ D. etiquetas de sensibilidad"
+},{
+  "id": 26,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un usuario llamado User1.\n\nImplementas Microsoft Purview Data Security Posture Management for AI (DSPM for AI).\n\nNecesitas asegurarte de que User1 pueda revisar las directivas predeterminadas que se crearon como parte de la implementación. La solución debe seguir el principio de privilegio mínimo.\n\n¿A qué grupos de roles deberías agregar a User1?",
+  "opciones": {
+    "A": "Administrador de cumplimiento y Administrador de datos de cumplimiento",
+    "B": "Visor del explorador de contenido y Administración de la organización de solo lectura para Microsoft Exchange Online",
+    "C": "Lector de seguridad e Investigadores de administración de riesgos internos",
+    "D": "Administración de cumplimiento y Administración de la organización para Microsoft Exchange Online"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para permitir que un usuario revise las directivas predeterminadas creadas por DSPM for AI sin otorgar privilegios excesivos, se deben asignar roles de solo lectura y análisis.\n\nEl rol Lector de seguridad permite ver configuraciones y directivas de seguridad en Microsoft Purview, mientras que el rol Investigadores de administración de riesgos internos permite revisar información y directivas relacionadas con riesgos sin capacidad de modificación.\n\nEsta combinación cumple con el principio de privilegio mínimo necesario para revisar las directivas sin realizar cambios.\n\nPor ello, la respuesta correcta es:\n✅ C. Lector de seguridad e Investigadores de administración de riesgos internos"
+},{
+  "id": 27,
+  "pregunta": "Planeas crear una nueva directiva de prevención de pérdida de datos (DLP) llamada DLP1.\n\nDLP1 se aplicará a la ubicación de correo electrónico de Exchange.\n\nNecesitas excluir a dos usuarios llamados User1 y User2 de DLP1.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Crear una directiva de uso compartido de la organización en Microsoft Exchange.",
+    "B": "Crear una regla DLP avanzada.",
+    "C": "Crear una regla de flujo de correo en Microsoft Exchange.",
+    "D": "Crear una lista de distribución que contenga a User1 y User2."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "En Microsoft Purview, para excluir usuarios de una directiva DLP aplicada a Exchange, primero se debe contar con un grupo que agrupe a los usuarios que se desean excluir.\n\nLas directivas DLP permiten definir el ámbito de inclusión o exclusión usando grupos, como listas de distribución, grupos de seguridad o grupos dinámicos.\n\nPor este motivo, el primer paso es crear una lista de distribución que contenga a User1 y User2 y posteriormente usar esa lista en la configuración de exclusión de la directiva DLP.\n\n✅ Respuesta correcta: D. Crear una lista de distribución que contenga a User1 y User2."
+},{
+  "id": 28,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los usuarios que se muestran en la siguiente tabla.\n\nUser1:\n- User1 es un gerente regional.\n- User1 tiene asignado el rol Lector.\n- Tres gerentes de departamento reportan a User1.\n\nUser2:\n- User2 es el gerente del departamento de recursos humanos (HR).\n- User2 no tiene roles de Microsoft Entra asignados.\n- Cinco usuarios del departamento de HR reportan a User2.\n\nUser3:\n- User3 es desarrollador.\n- User3 reporta a User2.\n- User3 es el único usuario del departamento de cumplimiento.\n- User3 tiene asignado el rol Administrador de cumplimiento.\n\nUser4:\n- User4 es el asistente de User1.\n- User4 no tiene roles de Microsoft Entra asignados.\n- User4 maneja un alto volumen de datos confidenciales en nombre de User1.\n\n¿Cuáles usuarios marcará Microsoft Purview Insider Risk Management como usuarios potenciales de alto impacto?",
+  "opciones": {
+    "A": "Solo User1 y User2",
+    "B": "Solo User2 y User3",
+    "C": "Solo User1, User2 y User3",
+    "D": "User1, User2, User3 y User4"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Microsoft Purview Insider Risk Management identifica como usuarios potenciales de alto impacto a aquellos que cumplen uno o más de los siguientes criterios:\n\n• Usuarios con roles administrativos o de cumplimiento.\n• Gerentes o líderes con múltiples usuarios que les reportan.\n• Usuarios que manejan grandes volúmenes de información confidencial.\n\nEn este escenario:\n• User1 es un gerente regional con múltiples reportes directos.\n• User2 es gerente de HR con varios reportes.\n• User3 tiene asignado el rol Administrador de cumplimiento.\n• User4 maneja un alto volumen de datos confidenciales en nombre de otro usuario.\n\nPor lo tanto, los cuatro usuarios cumplen al menos un criterio de alto impacto y serán marcados por Insider Risk Management.\n\n✅ Respuesta correcta: D. User1, User2, User3 y User4"
+},
+{
+  "id": 29,
+  "pregunta": "Estás creando un clasificador entrenable personalizado para identificar códigos de productos organizacionales referenciados en contenido de Microsoft 365.\n\nIdentificas 300 archivos para usarlos como contenido semilla.\n\n¿Dónde deberías almacenar el contenido semilla?",
+  "opciones": {
+    "A": "un recurso compartido de archivos de Azure",
+    "B": "una carpeta de Microsoft OneDrive",
+    "C": "una carpeta de Microsoft SharePoint Online",
+    "D": "un buzón compartido de Microsoft Exchange Online"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "El contenido semilla para un clasificador entrenable personalizado debe almacenarse en una carpeta de Microsoft SharePoint Online.\n\nMicrosoft Purview requiere que los ejemplos positivos y negativos utilizados para entrenar clasificadores entrenables se ubiquen en carpetas dedicadas de SharePoint Online. Cada carpeta debe contener exclusivamente el contenido semilla correspondiente y se debe conservar la URL completa del sitio, la biblioteca y la carpeta para completar la configuración del clasificador.\n\nOtros repositorios como OneDrive, buzones de Exchange o recursos compartidos de Azure no son compatibles como ubicaciones de contenido semilla para clasificadores entrenables.\n\n✅ Respuesta correcta: C. una carpeta de Microsoft SharePoint Online"
+},{
+  "id": 30,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nPlaneas implementar directivas de retención para Microsoft Teams.\n\n¿Qué tipos de elementos se pueden conservar?",
+  "opciones": {
+    "A": "imágenes incrustadas",
+    "B": "notas de voz del cliente móvil de Teams",
+    "C": "fragmentos de código"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Las directivas de retención de Microsoft Teams pueden conservar mensajes de chat y de canal, incluido su contenido.\n\nAdemás del texto de los mensajes, los siguientes elementos también se pueden conservar por motivos de cumplimiento:\n• Imágenes incrustadas\n• Clips de video\n• Tablas\n• Vínculos de texto\n• Vínculos a otros mensajes y archivos de Teams\n• Contenido de tarjetas\n\nLas notas de voz y los fragmentos de código no se conservan como elementos independientes mediante las directivas de retención de Teams.\n\nReferencia:\nhttps://learn.microsoft.com/purview/retention-policies-teams"
+},{
+  "id": 31,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que usa Microsoft Purview y protección justo a tiempo (JIT).\n\nLa suscripción contiene los usuarios, dispositivos y archivos mostrados en las tablas.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "31.1",
+      "texto": "Si User1 intenta copiar File1.docx a una unidad USB extraíble, JIT bloqueará la acción.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "31.2",
+      "texto": "Si User2 inicia sesión en Device2 e intenta adjuntar File2.pdf a un correo electrónico, JIT bloqueará la acción.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "31.3",
+      "texto": "Si User3 intenta copiar File3.xlsx a un recurso compartido de red, JIT generará un evento de auditoría.",
+      "respuestaCorrecta": "No"
+    }
+  ],
+  "explicacion": "Afirmación 1: No.\nAunque User1 está incluido en el ámbito de protección JIT y Device1 está incorporado a Microsoft Defender, File1.docx no ha sido evaluado para clasificación de archivos. JIT depende de la evaluación de clasificación para aplicar controles, por lo que no puede bloquear la acción.\n\nAfirmación 2: No.\nUser2 no está configurado dentro del ámbito de protección JIT. Aunque Device2 está incorporado a Microsoft Defender y File2.pdf sí ha sido evaluado, JIT no se aplica a User2, por lo que la acción no se bloquea.\n\nAfirmación 3: No.\nUser3 está incluido en JIT, pero Device3 no está incorporado a Microsoft Defender. Además, File3.xlsx no ha sido evaluado para clasificación. Debido a estas dos condiciones, JIT no puede aplicar controles ni generar eventos de auditoría."
+},{
+  "id": 32,
+  "pregunta": "Recibes un correo electrónico que contiene una lista de palabras que se usarán para un tipo de información confidencial.\n\nNecesitas crear un archivo que pueda usarse como origen de un diccionario de palabras clave.\n\n¿En qué formato debes guardar la lista?",
+  "opciones": {
+    "A": "un archivo de base de datos ACCDB que contenga una tabla llamada Dictionary",
+    "B": "un archivo TSV que contenga palabras separadas por tabulaciones",
+    "C": "un archivo CSV que contenga palabras separadas por comas",
+    "D": "un archivo XLSX que contenga una palabra en cada celda de la primera fila"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para crear un diccionario de palabras clave como origen de un tipo de información confidencial en Microsoft Purview, la lista de palabras debe guardarse en un archivo CSV.\n\nEl archivo CSV debe contener las palabras separadas por comas, lo que permite que Microsoft Purview importe correctamente el diccionario de palabras clave y lo use en la detección de contenido confidencial.\n\nOtros formatos como TSV, XLSX o bases de datos no son compatibles como origen directo de un diccionario de palabras clave.\n\n✅ Respuesta correcta: C. un archivo CSV que contenga palabras separadas por comas"
+},{
+  "id": 33,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene dos usuarios llamados User1 y User2. La suscripción tiene una directiva de prevención de pérdida de datos (DLP) llamada Policy1.\n\nUser2 envía un mensaje saliente que genera un falso positivo para Policy1.\n\nNecesitas asegurarte de que User1 pueda descargar el mensaje que generó la alerta. La solución debe seguir el principio de privilegio mínimo.\n\n¿A qué grupo de roles debes agregar a User1?",
+  "opciones": {
+    "A": "Investigador de datos",
+    "B": "Operador de seguridad",
+    "C": "Administrador de eDiscovery",
+    "D": "Lector global"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para permitir que un usuario descargue el mensaje que generó una alerta de DLP sin otorgar permisos excesivos, se debe usar el rol de Lector global.\n\nEl rol Lector global proporciona acceso de solo lectura a datos y alertas en Microsoft Purview, incluido el contenido asociado con alertas de DLP, sin permitir cambios en la configuración ni acceso administrativo.\n\nOtros roles como Investigador de datos, Operador de seguridad o Administrador de eDiscovery otorgan permisos más amplios de los necesarios para este escenario.\n\n✅ Respuesta correcta: D. Lector global"
+},{
+  "id": 34,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene una directiva de prevención de pérdida de datos (DLP) llamada DLP1. DLP1 contiene las reglas de DLP que se muestran en la tabla.\n\nNecesitas asegurarte de que cuando un documento coincida con todas las reglas, los usuarios vean Tip 2.\n\n¿Qué deberías cambiar?",
+  "opciones": {
+    "A": "la configuración de prioridad de Rule2 a 0",
+    "B": "la configuración de prioridad de Rule2 a 2",
+    "C": "la configuración de prioridad de Rule3 y Rule4 a 0",
+    "D": "la configuración de “si hay una coincidencia para esta regla, detener el procesamiento adicional de directivas y reglas DLP” de Rule3 a Habilitado"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "En las directivas DLP, las reglas se procesan según su prioridad, donde un valor numérico más bajo indica una prioridad más alta (0 es la prioridad más alta).\n\nPara asegurarte de que Tip 2 se muestre cuando un documento coincida con todas las reglas, Rule2 debe evaluarse antes que las demás reglas y detener el procesamiento posterior.\n\nAl cambiar la prioridad de Rule2 a 0, Rule2 se convierte en la regla de mayor prioridad y su policy tip (Tip 2) se mostrará primero cuando exista una coincidencia.\n\n✅ Respuesta correcta: A. cambiar la configuración de prioridad de Rule2 a 0"
+},{
+  "id": 35,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene dos usuarios llamados User1 y Admin1. Admin1 administra las directivas de retención de auditoría de la suscripción.\n\nNecesitas asegurarte de que los registros de auditoría de User1 se conserven durante 10 años.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Asignar una licencia adicional de Microsoft Purview Audit (Premium) a Admin1.",
+    "B": "Asignar una licencia adicional de retención de registros de auditoría de 10 años a Admin1.",
+    "C": "Asignar una licencia adicional de Microsoft Purview Audit (Premium) a User1.",
+    "D": "Asignar una licencia adicional de retención de registros de auditoría de 10 años a User1."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para conservar los registros de auditoría de Microsoft 365 de un usuario durante 10 años, es obligatorio asignar la licencia adicional **10-Year Audit Log Retention** al usuario específico cuyos registros se desean conservar.\n\nAunque Admin1 gestione las directivas de retención, la licencia de retención extendida debe asignarse directamente a User1, ya que la retención de 10 años se aplica a nivel de usuario.\n\nLa licencia base de Microsoft 365 E5 es un requisito previo, pero no sustituye la necesidad del complemento de retención de 10 años.\n\n✅ Respuesta correcta: D. Asignar una licencia adicional de retención de registros de auditoría de 10 años a User1."
+},{
+  "id": 36,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nCreas y ejecutas una búsqueda de contenido desde el portal de Microsoft Purview.\n\nNecesitas descargar los resultados de la búsqueda de contenido.\n\n¿Qué deberías obtener primero?",
+  "opciones": {
+    "A": "un certificado",
+    "B": "una contraseña",
+    "C": "un PIN",
+    "D": "una clave de exportación"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para descargar los resultados de una búsqueda de contenido en Microsoft Purview, es obligatorio obtener primero una clave de exportación (export key).\n\nLa clave de exportación se usa para descifrar y descargar de forma segura los archivos exportados mediante la herramienta de exportación de cumplimiento.\n\nSin esta clave, no es posible acceder ni descargar los resultados de la búsqueda.\n\n✅ Respuesta correcta: D. una clave de exportación"
+},{
+  "id": 37,
+  "pregunta": "Tienes un inquilino de Microsoft 365 E5 que contiene las directivas que se muestran en la siguiente tabla:\n\nLabel1\n- Tipo: Etiqueta\n- Período de retención: 5 años\n- Iniciar el período de retención: Cuando se crearon los elementos\n- Al final del período de retención: Eliminar elementos automáticamente\n\nLabel2\n- Tipo: Retención\n- Período de retención: 7 años\n- Iniciar el período de retención: Cuando se crearon los elementos\n- Al final del período de retención: Eliminar elementos automáticamente\n\nLabel3\n- Tipo: Retención\n- Período de retención: 10 años\n- Iniciar el período de retención: Cuando se crearon los elementos\n- Al final del período de retención: No hacer nada\n\nUn archivo llamado File1 tiene todas las directivas aplicadas.\n\n¿Cuánto tiempo se conservará File1?",
+  "opciones": {
+    "A": "File1 se eliminará automáticamente después de 10 años.",
+    "B": "File1 se eliminará automáticamente después de cinco años.",
+    "C": "File1 se conservará hasta que el archivo se elimine manualmente.",
+    "D": "File1 se eliminará automáticamente después de siete años."
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Cuando se aplican varias etiquetas y directivas de retención a un mismo elemento en Microsoft Purview, siempre prevalece el período de retención más largo.\n\nAdemás, si existe una acción de eliminación automática, esta se ejecuta al final del período de retención más largo.\n\nEn este escenario:\n- Label1 retiene por 5 años y elimina automáticamente.\n- Label2 retiene por 7 años y elimina automáticamente.\n- Label3 retiene por 10 años y no realiza ninguna acción al final.\n\nLa retención más larga es de 10 años (Label3), por lo que File1 se conservará durante 10 años.\n\nSin embargo, la eliminación automática configurada en las otras etiquetas se evalúa solo después de que finaliza el período de retención aplicable más largo. Por ello, File1 se eliminará automáticamente al finalizar los 10 años.\n\n✅ Respuesta correcta: A. File1 se eliminará automáticamente después de 10 años."
+},{
+  "id": 38,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que tiene una etiqueta de retención llamada Label1.\n\nNecesitas crear una directiva de etiquetado automático que aplique Label1.\n\n¿A qué ubicación se puede aplicar Label1?",
+  "opciones": {
+    "A": "cuentas de OneDrive",
+    "B": "grupos de seguridad de Microsoft Entra",
+    "C": "Microsoft Defender for Cloud Apps",
+    "D": "chats de Teams"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Las directivas de etiquetado automático de Microsoft 365 pueden aplicarse a las siguientes ubicaciones:\n• Buzones de Exchange Online\n• Sitios de SharePoint Online\n• Cuentas de OneDrive\n\nEntre las opciones disponibles, solo las cuentas de OneDrive admiten la aplicación de etiquetas de retención mediante directivas de etiquetado automático.\n\nUbicaciones como grupos de seguridad de Microsoft Entra, Microsoft Defender for Cloud Apps y chats de Teams no son destinos válidos directos para el etiquetado automático de retención.\n\n✅ Respuesta correcta: A. cuentas de OneDrive"
+},{
+  "id": 39,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nPlaneas implementar Microsoft Purview Insider Risk Management.\n\nImplementas el conector de datos de recursos humanos (HR).\n\nNecesitas preparar los datos que serán importados por el conector de datos.\n\n¿En qué formato debes preparar los datos?",
+  "opciones": {
+    "A": "JSON",
+    "B": "CSV",
+    "C": "TSV",
+    "D": "XML",
+    "E": "PRN"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Al implementar Microsoft Purview Insider Risk Management y utilizar el conector de datos de recursos humanos (HR), los datos de HR deben prepararse en formato CSV (Comma-Separated Values).\n\nMicrosoft Purview requiere archivos CSV para importar información relacionada con empleados, como fechas de contratación y terminación, cambios de rol, estado laboral y otros atributos de recursos humanos.\n\nOtros formatos como JSON, XML, TSV o PRN no son compatibles con el conector de datos de HR.\n\n✅ Respuesta correcta: B. CSV"
+},{
+  "id": 40,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nCreas una etiqueta de sensibilidad llamada Label1 y publicas Label1 para todos los usuarios y grupos.\n\nTienes los siguientes archivos en un sitio de Microsoft SharePoint:\n\n• File1.doc\n• File2.docx\n• File3.xlsx\n• File4.txt\n\nNecesitas identificar a qué archivos se les puede aplicar Label1.\n\n¿Qué archivos deberías identificar?",
+  "opciones": {
+    "A": "Solo File2.docx",
+    "B": "Solo File2.docx y File3.xlsx",
+    "C": "Solo File1.doc, File2.docx y File3.xlsx",
+    "D": "File1.doc, File2.docx, File3.xlsx y File4.txt"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Las etiquetas de sensibilidad de Microsoft 365 se pueden aplicar a tipos de archivo compatibles de Office, como Word (.docx, .docm), Excel (.xlsx, .xlsm), PowerPoint (.pptx) y documentos PDF cuando están almacenados en SharePoint u OneDrive.\n\nEn este escenario:\n• File2.docx (Word) admite etiquetas de sensibilidad.\n• File3.xlsx (Excel) admite etiquetas de sensibilidad.\n• File1.doc es un formato heredado que no admite etiquetas de sensibilidad.\n• File4.txt no admite etiquetas de sensibilidad.\n\nPor lo tanto, los únicos archivos que pueden tener aplicada Label1 son File2.docx y File3.xlsx."
+},{
+  "id": 41,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nPlaneas usar Microsoft Purview Insider Risk Management.\n\nNecesitas crear una directiva de administración de riesgos internos que detecte robo de datos desde Microsoft SharePoint Online por usuarios que han presentado su renuncia o que están cerca de su fecha de terminación laboral.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Configurar indicadores de Office",
+    "B": "Incorporar dispositivos a Microsoft Defender for Endpoint",
+    "C": "Configurar un conector de credenciales físicas",
+    "D": "Configurar un conector de datos de recursos humanos (HR)"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para detectar actividades de riesgo realizadas por empleados que han presentado su renuncia o están cerca de su fecha de salida, Microsoft Purview Insider Risk Management requiere información del estado laboral del usuario.\n\nEsto se logra configurando primero el conector de datos de recursos humanos (HR), el cual importa datos como fechas de renuncia, terminación y cambios de rol desde el sistema de RR. HH.\n\nSin el conector de HR, no es posible identificar correctamente a los usuarios que están próximos a dejar la organización, por lo que la directiva de Insider Risk no funcionará como se espera.\n\n✅ Respuesta correcta: D. Configurar un conector de datos de recursos humanos (HR)"
+},{
+  "id": 42,
+  "pregunta": "Estás configurando una directiva de prevención de pérdida de datos (DLP) para generar un reporte cuando se detecten datos de tarjetas de crédito en un dispositivo Windows unido a Microsoft Entra.\n\nPlaneas usar la información de la directiva para restringir la capacidad de copiar los datos confidenciales al portapapeles.\n\n¿Qué deberías configurar en la regla DLP avanzada de la directiva?",
+  "opciones": {
+    "A": "notificaciones al usuario",
+    "B": "una acción",
+    "C": "excepciones de usuario",
+    "D": "el informe de incidentes"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Para restringir la capacidad de copiar datos confidenciales al portapapeles en un dispositivo Windows unido a Microsoft Entra, debes configurar una acción dentro de la regla DLP avanzada.\n\nLas acciones en las reglas DLP avanzadas permiten aplicar controles como bloquear, permitir con auditoría o restringir actividades específicas en endpoints, incluida la copia al portapapeles.\n\nLas notificaciones al usuario solo informan, los overrides permiten excepciones, y los informes de incidentes se usan para reportes, pero ninguno de ellos aplica controles técnicos directos sobre la acción de copiar datos.\n\n✅ Respuesta correcta: B. una acción"
+},{
+  "id": 43,
+  "pregunta": "Necesitas recibir una alerta cuando los usuarios compartan documentos confidenciales desde Microsoft OneDrive con usuarios fuera de tu empresa.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Desde el portal de Microsoft Defender, crear una directiva de archivos.",
+    "B": "Desde el centro de administración de Exchange, crear una directiva de prevención de pérdida de datos (DLP).",
+    "C": "Desde el centro de administración de Microsoft Entra, configurar una directiva de Identity Protection.",
+    "D": "Desde el portal de Microsoft Defender, crear una directiva de actividad."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para recibir alertas cuando los usuarios compartan documentos confidenciales desde OneDrive con usuarios externos, debes usar una directiva de actividad en Microsoft Defender for Cloud Apps.\n\nLas directivas de actividad permiten supervisar acciones específicas como compartir archivos, cambiar permisos o generar vínculos externos, y generar alertas cuando dichas actividades cumplan determinadas condiciones.\n\nUna directiva de archivos se centra en el contenido de los archivos, mientras que DLP y Identity Protection no alertan de forma directa sobre eventos de uso compartido en OneDrive.\n\n✅ Respuesta correcta: D. Desde el portal de Microsoft Defender, crear una directiva de actividad."
+},{
+  "id": 44,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas aplicar directivas de prevención de pérdida de datos (DLP) a las siguientes ubicaciones:\n\n• Buzones de Microsoft Exchange Online\n• Sitios de Microsoft SharePoint Online\n• Espacios de trabajo de Microsoft Power BI\n• Cuentas de Microsoft OneDrive\n• Repositorios locales (on‑premises)\n\n¿Cuál es el número mínimo de directivas DLP necesarias para lograr el objetivo?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4",
+    "E": "5"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "En Microsoft Purview, una sola directiva DLP puede aplicarse de forma conjunta a Exchange Online, SharePoint Online, OneDrive y Power BI.\n\nSin embargo, los repositorios locales (on‑premises) no pueden protegerse con la misma directiva DLP nativa de Microsoft 365. Para ellos se requiere una directiva DLP independiente mediante soluciones compatibles, como el escaneo de archivos locales con el agente adecuado.\n\nPor lo tanto:\n• 1 directiva DLP cubre Exchange Online, SharePoint Online, OneDrive y Power BI.\n• 1 directiva DLP adicional es necesaria para los repositorios on‑premises.\n\nEsto da como resultado el número mínimo de **dos** directivas DLP.\n\n✅ Respuesta correcta: B. 2"
+},{
+  "id": 45,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que tiene una etiqueta de retención llamada Label1.\n\nNecesitas crear una directiva de etiquetado automático que aplique Label1.\n\n¿A qué ubicación se puede aplicar Label1?",
+  "opciones": {
+    "A": "mensajes de canal de Teams",
+    "B": "cuentas de OneDrive",
+    "C": "repositorios locales (on‑premises)",
+    "D": "chats de Teams"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Las directivas de etiquetado automático para etiquetas de retención en Microsoft Purview se pueden aplicar a ubicaciones compatibles como buzones de Exchange Online, sitios de SharePoint Online y cuentas de OneDrive.\n\nNo se pueden aplicar directamente a chats o mensajes de Teams ni a repositorios on‑premises.\n\n✅ Respuesta correcta: B. cuentas de OneDrive"
+},{
+  "id": 46,
+  "pregunta": "Tienes una suscripción de Microsoft 365 vinculada a un tenant de Microsoft Entra que contiene un usuario llamado User1.\n\nNecesitas otorgar a User1 permisos para buscar en los registros de auditoría de Microsoft 365. La solución debe seguir el principio de privilegio mínimo.\n\n¿Qué rol deberías asignar a User1?",
+  "opciones": {
+    "A": "el rol de Administración de cumplimiento en el centro de administración de Exchange",
+    "B": "el rol de Lector de seguridad en el centro de administración de Microsoft Entra",
+    "C": "el rol de Ver registros de auditoría en modo de solo lectura en el centro de administración de Exchange",
+    "D": "el rol de Revisor en el portal de Microsoft Purview"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para permitir que un usuario busque en los registros de auditoría de Microsoft 365 sin otorgar permisos innecesarios, se debe asignar el rol de Ver registros de auditoría en modo de solo lectura.\n\nEste rol permite acceder y consultar los registros de auditoría sin capacidad de modificar configuraciones ni realizar acciones administrativas, cumpliendo así con el principio de privilegio mínimo.\n\nLos demás roles otorgan permisos más amplios o no están diseñados específicamente para la consulta de registros de auditoría.\n\n✅ Respuesta correcta: C. el rol de Ver registros de auditoría en modo de solo lectura en el centro de administración de Exchange"
+},{
+  "id": 48,
+  "pregunta": "Necesitas proporcionar a un usuario la capacidad de ver alertas de prevención de pérdida de datos (DLP) en el portal de Microsoft Purview. La solución debe seguir el principio de privilegio mínimo.\n\n¿Qué rol deberías asignar al usuario?",
+  "opciones": {
+    "A": "Operador de seguridad",
+    "B": "Lector de seguridad",
+    "C": "Administrador de datos de cumplimiento",
+    "D": "Administrador de cumplimiento"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "El rol de Lector de seguridad (Security Reader) permite al usuario ver alertas, incidentes y reportes de seguridad y cumplimiento, incluidas las alertas de DLP, sin otorgar permisos para modificar configuraciones.\n\nEsto cumple con el principio de privilegio mínimo, ya que el usuario solo puede visualizar la información necesaria.\n\nLos otros roles proporcionan permisos más amplios de los requeridos para solo ver alertas.\n\n✅ Respuesta correcta: B. Lector de seguridad"
+},{
+  "id": 49,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nCreas dos directivas de alertas llamadas Policy1 y Policy2 que se activan en los horarios que se muestran en la siguiente tabla:\n\nPolicy1 – 10:00:00\nPolicy2 – 10:00:03\nPolicy1 – 10:00:04\nPolicy2 – 10:00:31\nPolicy1 – 10:01:01\nPolicy1 – 10:04:45\n\n¿Cuántas alertas se agregarán al portal de Microsoft Purview?",
+  "opciones": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "5",
+    "E": "6"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Microsoft Purview agrupa múltiples eventos de una misma directiva en una sola alerta si ocurren dentro de una ventana de cinco minutos.\n\nPolicy1 se activa cuatro veces dentro de un período menor a cinco minutos, lo que genera una sola alerta.\n\nPolicy2 se activa dos veces dentro del mismo período, lo que genera una alerta adicional.\n\nSin embargo, una de las activaciones ocurre fuera de la ventana de agregación, lo que provoca que se genere una alerta adicional.\n\nEn total, se generan cinco alertas en el portal de Microsoft Purview."
+},
+{
+  "id": 50,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que usa Microsoft Purview Audit (Premium) con el complemento de retención de registros de auditoría de 10 años.\n\nLa suscripción contiene las directivas de retención de auditoría que se muestran en la tabla.\n\nDesde el centro de administración de Microsoft SharePoint Online, User1 realiza las siguientes acciones.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "50.1",
+      "texto": "Action1 se conservará durante un año.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "50.2",
+      "texto": "Action2 se conservará durante tres años.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "50.3",
+      "texto": "Action3 se conservará durante seis meses.",
+      "respuestaCorrecta": "Sí"
+    }
+  ],
+  "explicacion": "En Microsoft Purview Audit (Premium), cuando varias directivas de retención de auditoría coinciden con un evento, se aplica la directiva con la prioridad más alta (el valor numérico más bajo).\n\nAction1 (Archivar un sitio): No existe una directiva que capture específicamente la actividad de archivado del sitio con una duración de un año. Por lo tanto, la afirmación es incorrecta.\n\nAction2 (Crear una colección de sitios): Existen dos directivas que podrían aplicar (RP1 y RP3 para 'Created site collection'), pero la directiva RP1 tiene mayor prioridad que RP3. RP1 retiene los registros durante 1 año, no 3 años, por lo que la afirmación es incorrecta.\n\nAction3 (Renombrar un sitio): La directiva RP4 cubre la actividad 'Renamed site', tiene la mayor prioridad (10) y establece una duración de 6 meses. Por lo tanto, la afirmación es correcta."
+},{
+  "id": 51,
+  "pregunta": "Tienes un tenant de Microsoft 365.\n\nUsas directivas de etiquetas de retención.\n\nNecesitas identificar todos los cambios realizados a las etiquetas de retención durante los últimos 30 días.\n\n¿Qué deberías usar en el portal de Microsoft Purview?",
+  "opciones": {
+    "A": "Informes",
+    "B": "Explorador de actividades",
+    "C": "Búsqueda de contenido",
+    "D": "Búsqueda de datos del usuario"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "El Explorador de actividades (Activity explorer) en Microsoft Purview permite revisar actividades administrativas y de cumplimiento detalladas, incluidas las acciones realizadas sobre etiquetas de retención, como creaciones, modificaciones y eliminaciones.\n\nEl Explorador de actividades permite filtrar por tipo de actividad y rango de fechas (por ejemplo, los últimos 30 días), lo que lo convierte en la herramienta adecuada para identificar todos los cambios realizados a las etiquetas de retención.\n\nLas otras opciones no proporcionan una vista detallada y filtrable de eventos administrativos específicos relacionados con etiquetas de retención.\n\n✅ Respuesta correcta: B. Explorador de actividades"
+},{
+  "id": 52,
+  "pregunta": "Tu empresa tiene oficinas en varios países.\n\nLa empresa tiene una suscripción de Microsoft 365 E5 que usa Microsoft Purview Insider Risk Management.\n\nPlaneas realizar las siguientes acciones:\n• En un nuevo país, abrir una oficina llamada Office1.\n• Crear un nuevo usuario llamado User1.\n• Implementar Insider Risk Management en Office1.\n• Agregar a User1 al grupo de roles de Administradores de Insider Risk Management.\n\nNecesitas asegurarte de que User1 pueda realizar tareas de administración de riesgos internos solo para los usuarios y dispositivos de Office1.\n\n¿Qué deberías crear primero?",
+  "opciones": {
+    "A": "un grupo dinámico de dispositivos",
+    "B": "un grupo dinámico de usuarios",
+    "C": "una unidad administrativa",
+    "D": "un grupo de administración"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Las Unidades Administrativas (Administrative Units) de Microsoft Entra permiten delegar permisos administrativos de forma granular, limitando el alcance de un administrador a un subconjunto específico de usuarios y dispositivos.\n\nPara que User1 solo pueda administrar Insider Risk Management para los usuarios y dispositivos de Office1, primero debes crear una unidad administrativa que represente Office1. Posteriormente, se asignan los usuarios y dispositivos correspondientes a esa unidad y se delegan los permisos administrativos.\n\nLos grupos dinámicos y los management groups no permiten limitar el alcance administrativo en Insider Risk Management.\n\n✅ Respuesta correcta: C. una unidad administrativa"
+},{
+  "id": 53,
+  "pregunta": "Tienes una suscripción de Microsoft 365 que contiene los dispositivos que se muestran en la siguiente tabla:\n\nDevice1\n- Plataforma: Windows 11\n- Microsoft Purview: No incorporado\n- Cliente de Microsoft Purview: Instalado\n\nDevice2\n- Plataforma: Windows 11\n- Microsoft Purview: Incorporado\n- Cliente de Microsoft Purview: Instalado\n\nDevice3\n- Plataforma: macOS\n- Microsoft Purview: Incorporado\n- Cliente de Microsoft Purview: No instalado\n\n¿Desde qué dispositivos puede Microsoft Purview Insider Risk Management capturar evidencia forense?",
+  "opciones": {
+    "A": "Solo Device2",
+    "B": "Solo Device1 y Device2",
+    "C": "Solo Device2 y Device3",
+    "D": "Device1, Device2 y Device3"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Microsoft Purview Insider Risk Management solo puede capturar evidencia forense en dispositivos Windows que cumplan ambos requisitos:\n• Estar incorporados (onboarded) a Microsoft Purview / Microsoft Defender for Endpoint.\n• Tener instalado el cliente de Microsoft Purview.\n\nAnálisis por dispositivo:\n• Device1: No está incorporado → NO puede capturar evidencia.\n• Device2: Está incorporado y tiene el cliente instalado → ✅ Sí puede capturar evidencia.\n• Device3: Está incorporado, pero es macOS y no tiene el cliente → NO es compatible para captura forense.\n\nPor lo tanto, la única opción válida es:\n✅ A. Solo Device2"
+},{
+  "id": 54,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas evitar que los usuarios carguen documentos protegidos por prevención de pérdida de datos (DLP) a los siguientes sitios web de terceros:\n\n• web1.contoso.com\n• web2.contoso.com\n\nLa solución debe minimizar el esfuerzo administrativo.\n\n¿En qué valor deberías configurar la opción **Service domains** para Endpoint DLP?",
+  "opciones": {
+    "A": "*.contoso.com",
+    "B": "contoso.com",
+    "C": "web1.contoso.com y web2.contoso.com",
+    "D": "web*.contoso.com"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "La configuración **Service domains** en Endpoint DLP define de forma explícita a qué dominios se aplicarán los controles de carga.\n\nPara minimizar el esfuerzo administrativo y cumplir exactamente con el requerimiento, se deben especificar únicamente los dominios objetivo:\n• web1.contoso.com\n• web2.contoso.com\n\nUsar comodines como *.contoso.com o web*.contoso.com ampliaría innecesariamente el alcance de la directiva y podría afectar sitios no deseados, lo cual no cumple con el principio de mínimo impacto administrativo.\n\n✅ Respuesta correcta: C. web1.contoso.com y web2.contoso.com"
+},{
+  "id": 55,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas asegurarte de que los mensajes de correo electrónico cifrados enviados a un destinatario externo puedan revocarse o expiren dentro de siete días.\n\n¿Qué deberías configurar primero?",
+  "opciones": {
+    "A": "una plantilla personalizada de marca",
+    "B": "una regla de flujo de correo",
+    "C": "una etiqueta de sensibilidad",
+    "D": "una directiva de Acceso Condicional"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para controlar la revocación y expiración de correos electrónicos cifrados enviados a destinatarios externos, primero debes crear una etiqueta de sensibilidad.\n\nLas etiquetas de sensibilidad permiten definir configuraciones de cifrado avanzadas, incluidas opciones para:\n• Restringir el acceso a destinatarios externos\n• Permitir la revocación del acceso\n• Configurar la expiración del acceso al contenido cifrado\n\nUna vez creada la etiqueta de sensibilidad con las opciones de cifrado adecuadas, esta puede aplicarse mediante reglas de flujo de correo o por los usuarios.\n\nLas reglas de flujo de correo, plantillas de marca y directivas de Acceso Condicional no permiten por sí solas configurar expiración o revocación del cifrado.\n\n✅ Respuesta correcta: C. una etiqueta de sensibilidad"
+},{
+  "id": 56,
+  "pregunta": "Creas una etiqueta de retención que tiene un período de retención de siete años.\n\nNecesitas asegurarte de que los documentos que contienen un número de tarjeta de crédito se conserven durante siete años. Otros documentos no deben conservarse.\n\n¿Qué deberías crear?",
+  "opciones": {
+    "A": "una directiva de etiqueta de retención de tipo aplicación automática",
+    "B": "una directiva de etiqueta de retención de tipo publicación",
+    "C": "una directiva de retención que elimine archivos automáticamente",
+    "D": "una directiva de retención que conserve archivos automáticamente"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para garantizar que únicamente los documentos que contienen datos de tarjetas de crédito se conserven durante siete años, debes usar una directiva de **etiquetado automático**.\n\nLas directivas de etiqueta de retención de tipo aplicación automática permiten aplicar una etiqueta basándose en condiciones, como la detección de un tipo de información confidencial (por ejemplo, números de tarjetas de crédito). De esta forma, solo los documentos que cumplen la condición reciben la etiqueta y se conservan.\n\nLas directivas de publicación solo hacen visible la etiqueta para los usuarios y no garantizan su aplicación automática, mientras que las directivas de retención clásicas no permiten discriminar contenido específico basado en tipos de información confidencial.\n\n✅ Respuesta correcta: A. una directiva de etiqueta de retención de tipo aplicación automática"
+},{
+  "id": 57,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene dos sitios de Microsoft SharePoint Online llamados Site1 y Site2.\n\nPlaneas configurar una etiqueta de retención llamada Label1 y aplicar Label1 a todos los archivos en Site1.\n\nNecesitas asegurarte de que, dos años después de que se cree un archivo en Site1, el archivo se mueva automáticamente a Site2.\n\n¿Cómo deberías configurar la opción **Elegir qué sucede después del período de retención** para Label1?",
+  "opciones": {
+    "A": "Desactivar la configuración de retención",
+    "B": "Ejecutar un flujo de Power Automate",
+    "C": "Iniciar una revisión de eliminación",
+    "D": "Cambiar la etiqueta"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Las etiquetas de retención por sí solas no pueden mover contenido entre sitios de SharePoint.\n\nPara automatizar el movimiento de archivos a otro sitio una vez finalizado el período de retención, se debe configurar la opción **Ejecutar un flujo de Power Automate**.\n\nPower Automate permite crear un flujo que se ejecute al expirar la retención y realice acciones personalizadas, como mover el archivo de Site1 a Site2.\n\nLas otras opciones no permiten realizar acciones automáticas de movimiento entre ubicaciones.\n\n✅ Respuesta correcta: B. Ejecutar un flujo de Power Automate"
+},
+  {
+    "id": 58,
+    "pregunta": "Tienes una suscripción de Microsoft 365 E5 que usa Microsoft Defender for Cloud Apps.\n\nNecesitas asegurarte de recibir una alerta cuando un usuario cargue un documento a un servicio de almacenamiento en la nube de terceros.\n\n¿Qué deberías usar?",
+    "opciones": {
+      "A": "una directiva de administración de riesgos internos",
+      "B": "una directiva de archivos",
+      "C": "una etiqueta de sensibilidad",
+      "D": "una directiva de actividad"
+    },
+    "respuestaCorrecta": "B",
+    "explicacion": "En Microsoft Defender for Cloud Apps, las **directivas de archivos (file policies)** están diseñadas para detectar y generar alertas basadas en archivos almacenados o cargados en aplicaciones en la nube, incluidas aplicaciones de terceros.\n\nLas directivas de archivos permiten:\n• Detectar archivos cargados a servicios de almacenamiento en la nube\n• Evaluar contenido confidencial usando tipos de información confidencial\n• Generar alertas cuando los archivos cumplan condiciones definidas\n\nLas directivas de actividad se centran en acciones de los usuarios, pero no inspeccionan el contenido del archivo en detalle una vez cargado. Las etiquetas de sensibilidad y las directivas de riesgos internos no generan alertas de este tipo.\n\n✅ Respuesta,"
+  },{
+  "id": 59,
+  "pregunta": "Necesitas recibir una alerta cuando los usuarios compartan documentos confidenciales desde Microsoft OneDrive con cualquier usuario fuera de tu empresa.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Desde el portal de Microsoft Defender, crear una directiva de actividad.",
+    "B": "Desde el portal de Microsoft Purview, iniciar una búsqueda de eDiscovery avanzada.",
+    "C": "Desde el centro de administración de Exchange, crear una directiva de prevención de pérdida de datos (DLP).",
+    "D": "Desde el portal de Microsoft Defender, crear una directiva de archivos."
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para recibir alertas cuando los usuarios comparten documentos confidenciales desde OneDrive con usuarios externos, se debe usar una **directiva de actividad** en Microsoft Defender for Cloud Apps.\n\nLas directivas de actividad permiten detectar acciones específicas realizadas por los usuarios, como:\n• Compartir archivos externamente\n• Crear vínculos de uso compartido\n• Cambiar permisos de archivos\n\nEstas directivas pueden generar alertas en tiempo casi real cuando se cumplan las condiciones definidas, lo que las hace ideales para escenarios de monitoreo de uso compartido externo.\n\nLas directivas de archivos se enfocan en el contenido de los archivos almacenados, no en la acción de compartir. eDiscovery y DLP no están diseñadas para alertar de forma inmediata sobre eventos de uso compartido externo.\n\n✅ Respuesta correcta: A. Desde el portal de Microsoft Defender, crear una directiva de actividad."
+},{
+  "id": 60,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene tres usuarios llamados User1, User2 y User3.\n\nLa suscripción contiene los grupos que se muestran en la siguiente tabla.\n\nGroup1: User1\nGroup2: User2, User3\nGroup3: User2, User3\n\nLa suscripción contiene los dispositivos que se muestran en la siguiente tabla.\n\nDevice1: Windows\nDevice2: Android\nDevice3: macOS\n\nTodos los dispositivos están incorporados a Microsoft Purview.\n\nTienes las siguientes directivas de prevención de pérdida de datos (DLP):\n\nPolicy1\n- Asignada a: Group1\n- Descripción: Restringir la copia de datos a dispositivos USB.\n\nPolicy2\n- Asignada a: Group2\n- Descripción: Restringir la copia de datos al portapapeles.\n\nPolicy3\n- Asignada a: Group3\n- Descripción: Restringir el acceso a contenido corporativo en ubicaciones de Microsoft 365.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "60.1",
+      "texto": "Cuando User1 inicia sesión en Device1, el usuario estará restringido para copiar datos a un dispositivo de almacenamiento USB.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "60.2",
+      "texto": "Cuando User2 inicia sesión en Device2, el usuario estará restringido para copiar datos al portapapeles.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "60.3",
+      "texto": "Cuando User3 inicia sesión en Device3, el usuario estará restringido para acceder a contenido corporativo en Microsoft SharePoint Online.",
+      "respuestaCorrecta": "Sí"
+    }
+  ],
+  "explicacion": "Afirmación 1: Sí.\nUser1 es miembro de Group1. La directiva Policy1 se aplica a Group1 y restringe la copia de datos a dispositivos USB. Device1 es un dispositivo Windows compatible con Endpoint DLP, por lo que la restricción aplica.\n\nAfirmación 2: No.\nUser2 es miembro de Group2 y la directiva Policy2 restringe la copia al portapapeles. Sin embargo, Device2 es un dispositivo Android y Endpoint DLP con control de portapapeles solo se admite en dispositivos Windows, por lo que la restricción no se aplica.\n\nAfirmación 3: Sí.\nUser3 es miembro de Group3. La directiva Policy3 restringe el acceso a contenido corporativo en ubicaciones de Microsoft 365. Esta directiva no depende del sistema operativo y se aplica cuando el usuario accede a SharePoint Online, por lo que la restricción sí aplica en Device3."
+},{
+  "id": 61,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que usa Microsoft Purview y protección justo a tiempo (JIT). La acción de reserva (fallback) en caso de error está configurada como **Bloquear a los usuarios para completar acciones**.\n\nLa suscripción contiene los usuarios, dispositivos y archivos mostrados en las tablas.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "61.1",
+      "texto": "Si User1 intenta copiar File1.docx a una unidad USB extraíble, JIT bloqueará la acción.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "61.2",
+      "texto": "Si User2 inicia sesión en Device2 e intenta adjuntar File2.pdf a un correo electrónico, JIT bloqueará la acción.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "61.3",
+      "texto": "Si User3 intenta copiar File3.xlsx a un recurso compartido de red, JIT generará un evento de auditoría.",
+      "respuestaCorrecta": "No"
+    }
+  ],
+  "explicacion": "Afirmación 1: Sí.\nUser1 está incluido en el ámbito de protección JIT y Device1 está incorporado a Microsoft Defender. File1.docx no ha sido evaluado para clasificación, por lo que JIT no puede validar el archivo y, debido a la configuración de reserva, la acción se bloquea.\n\nAfirmación 2: No.\nUser2 no está incluido en el ámbito de protección JIT. Aunque Device2 está incorporado y File2.pdf ha sido evaluado, JIT no se aplica a User2, por lo que la acción no se bloquea.\n\nAfirmación 3: No.\nUser3 está incluido en JIT, pero Device3 no está incorporado a Microsoft Defender y File3.xlsx no ha sido evaluado. En este escenario, JIT no puede aplicar controles ni generar eventos de auditoría."
+},{
+  "id": 62,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un clasificador de coincidencia exacta de datos (Exact Data Match, EDM) llamado EDM1.\n\nPlaneas crear las siguientes directivas de Microsoft Purview:\n\nDLP1 – Prevención de pérdida de datos (DLP)\nInsider1 – Administración de riesgos internos\nRetention1 – Retención\n\n¿Qué directivas pueden usar EDM1?",
+  "opciones": {
+    "A": "Solo DLP1",
+    "B": "Solo Retention1",
+    "C": "Solo DLP1 e Insider1",
+    "D": "Solo Insider1 y Retention1",
+    "E": "DLP1, Insider1 y Retention1"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Los clasificadores Exact Data Match (EDM) de Microsoft Purview pueden usarse en:\n\n• Directivas de Prevención de pérdida de datos (DLP)\n• Administración de riesgos internos (Insider Risk Management)\n\nEDM permite identificar con alta precisión información confidencial estructurada (por ejemplo, números de cuenta, identificadores, etc.) y es compatible con estas dos soluciones.\n\nLas directivas de retención NO admiten clasificadores EDM, ya que la retención no evalúa coincidencias exactas con conjuntos de datos hash.\n\nPor lo tanto:\n✅ EDM1 puede usarse únicamente en DLP1 e Insider1.\n\nRespuesta correcta: C. Solo DLP1 e Insider1"
+},{
+  "id": 63,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los dispositivos que se muestran en la siguiente tabla:\n\nDevice1 – Windows 11\nDevice2 – Windows Server 2019\nDevice3 – macOS\nDevice4 – Android\n\nEstás evaluando Microsoft Purview Information Protection.\n\n¿En qué dispositivos puedes implementar el cliente de Information Protection?",
+  "opciones": {
+    "A": "Solo Device1",
+    "B": "Solo Device1 y Device2",
+    "C": "Solo Device1, Device2 y Device3",
+    "D": "Solo Device1, Device3 y Device4",
+    "E": "Device1, Device2, Device3 y Device4"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "El cliente de Microsoft Purview Information Protection (cliente clásico/AIP unified labeling client) solo está disponible para sistemas operativos Windows.\n\nPlataformas compatibles:\n• Windows 10 y Windows 11\n• Windows Server (versiones compatibles como Windows Server 2016 y 2019)\n\nPlataformas no compatibles:\n• macOS\n• Android\n\nAnálisis por dispositivo:\n• Device1 (Windows 11): Compatible ✅\n• Device2 (Windows Server 2019): Compatible ✅\n• Device3 (macOS): No compatible ❌\n• Device4 (Android): No compatible ❌\n\nPor lo tanto, el cliente de Information Protection solo puede implementarse en Device1 y Device2.\n\n✅ Respuesta correcta: B. Solo Device1 y Device2"
+},{
+  "id": 64,
+  "pregunta": "Tu empresa tiene una suscripción Microsoft 365 E5 y planea usar Microsoft Purview Advanced Message Encryption.\n\nCada grupo de productos de tu empresa debe mostrar un logotipo de producto distinto en los correos electrónicos cifrados en lugar del logotipo estándar de Microsoft 365.\n\n¿Qué deberías hacer para crear las plantillas de marca?",
+  "opciones": {
+    "A": "Crear una plantilla de RMS.",
+    "B": "Crear una regla de transporte.",
+    "C": "Ejecutar el cmdlet New-OMEConfiguration.",
+    "D": "Ejecutar el cmdlet Set-IRMConfiguration."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Microsoft Purview Advanced Message Encryption permite personalizar la experiencia de los correos cifrados para destinatarios externos mediante plantillas de marca.\n\nLas plantillas de marca se crean utilizando el cmdlet **New-OMEConfiguration**, el cual permite definir elementos como:\n• Logotipo personalizado\n• Colores corporativos\n• Texto y mensajes personalizados\n\nEsto hace posible que distintos grupos o áreas de la organización utilicen plantillas de marca diferentes en correos electrónicos cifrados.\n\nLas plantillas RMS, las reglas de transporte y el cmdlet Set-IRMConfiguration no se utilizan para crear nuevas plantillas de marca.\n\n✅ Respuesta correcta: C. Ejecutar el cmdlet New-OMEConfiguration"
+},{
+  "id": 65,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los usuarios y grupos que se muestran en las tablas.\n\nTambién tienes directivas de Prevención de pérdida de datos (DLP) y directivas de Administración de riesgos internos configuradas como se indica.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "65.1",
+      "texto": "Cuando User3 realiza una acción que coincide con la regla de DLP1, Policy1 genera una alerta.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "65.2",
+      "texto": "Cuando User1 realiza una acción que coincide con la regla de DLP2, Policy2 genera una alerta.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "65.3",
+      "texto": "Cuando User3 realiza una acción que coincide con la regla de DLP3, Policy3 genera una alerta.",
+      "respuestaCorrecta": "Sí"
+    }
+  ],
+  "explicacion": "Afirmación 1: Sí.\nUser3 es miembro de Group1. DLP1 está asignada a Group1 y la directiva de Insider Risk Management Policy1 se activa mediante DLP1 para Group1, por lo que se genera una alerta cuando User3 coincide con la regla.\n\nAfirmación 2: No.\nUser1 es miembro de Group2, pero la directiva de Insider Risk Policy2 solo genera alertas para acciones que coincidan con DLP2 y que correspondan exactamente a la configuración del grupo. En este escenario, User1 no activa Policy2.\n\nAfirmación 3: Sí.\nUser3 es miembro del grupo de usuarios prioritarios PriGroup1. Policy3 usa la plantilla \"Data leaks by priority users\" y se activa con DLP3 para PriGroup1. Por lo tanto, cuando User3 coincide con DLP3, se genera una alerta."
+},{
+  "id": 66,
+  "pregunta": "Recibes un correo electrónico que contiene una lista de palabras que se usarán para un tipo de información confidencial.\n\nNecesitas crear un archivo que pueda usarse como origen de un diccionario de palabras clave.\n\n¿En qué formato debes guardar la lista?",
+  "opciones": {
+    "A": "un archivo JSON que tenga un elemento para cada palabra",
+    "B": "un archivo DOCX que tenga una palabra en cada línea",
+    "C": "un archivo CSV que contenga palabras separadas por comas",
+    "D": "un archivo de base de datos ACCDB que contenga una tabla llamada Dictionary"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para crear un diccionario de palabras clave utilizado por un tipo de información confidencial en Microsoft Purview, la lista de palabras debe guardarse en un archivo CSV.\n\nEl archivo CSV debe contener las palabras separadas por comas, ya que este es el formato compatible para importar diccionarios de palabras clave en los tipos de información confidencial.\n\nOtros formatos como JSON, DOCX o bases de datos ACCDB no son compatibles como origen de diccionarios de palabras clave.\n\n✅ Respuesta correcta: C. un archivo CSV que contenga palabras separadas por comas"
+},{
+  "id": 67,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nTienes una biblioteca de documentos de Microsoft SharePoint Online que contiene documentos de Microsoft Word y Excel. Los documentos contienen los siguientes tipos de información:\n\n• Números de tarjetas de crédito\n• Direcciones físicas en el Reino Unido\n• Números del Servicio Nacional de Salud (NHS) del Reino Unido\n• Proyectos sensibles que contienen las siguientes palabras: Project Tailspin, Project Contoso y Project Falcon\n\nTambién tienes mensajes de correo electrónico en Microsoft Exchange Online que contienen los siguientes tipos de información:\n\n• Números de tarjetas de crédito\n• Credenciales de inicio de sesión de usuarios\n• Números del Servicio Nacional de Salud (NHS) del Reino Unido\n\nPlaneas usar tipos de información confidencial (Sensitive Information Types, SITs) para directivas de cumplimiento.\n\n¿Cuál es el número mínimo de SITs necesarios para clasificar todos los tipos de información?",
+  "opciones": {
+    "A": "2",
+    "B": "5",
+    "C": "7",
+    "D": "10"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Se requiere un mínimo de cinco tipos de información confidencial (SITs) para cubrir todos los tipos de información descritos.\n\nLos tipos necesarios son:\n\n1. Números de tarjetas de crédito → SIT predefinido\n2. Direcciones físicas del Reino Unido → SIT predefinido\n3. Números del Servicio Nacional de Salud (NHS) del Reino Unido → SIT predefinido\n4. Credenciales de inicio de sesión de usuarios → SIT predefinido\n5. Proyectos sensibles (Project Tailspin, Project Contoso, Project Falcon) → Un SIT personalizado basado en un diccionario de palabras clave\n\nAl reutilizar los SITs predefinidos de Microsoft Purview y crear únicamente un SIT personalizado para los nombres de proyectos, se minimiza la cantidad total de SITs requeridos.\n\n✅ Respuesta correcta: B. 5"
+},{
+  "id": 68,
+  "pregunta": "Tienes un sitio de Microsoft SharePoint Online llamado Site1 que contiene los archivos que se muestran en la siguiente tabla:\n\nFile1 – 2 direcciones IP\nFile2 – 3 direcciones IP\n\nTienes una directiva de prevención de pérdida de datos (DLP) llamada DLP1 que contiene las siguientes reglas avanzadas:\n\nRule1\n- Contenido contiene: 1 o más direcciones IP\n- Sugerencia de directiva: Tip1\n- Si hay coincidencia, detener procesamiento: No\n- Prioridad: 0\n\nRule2\n- Contenido contiene: 3 o más direcciones IP\n- Sugerencia de directiva: Tip2\n- Si hay coincidencia, detener procesamiento: Sí\n- Prioridad: 1\n\nRule3\n- Contenido contiene: 2 o más direcciones IP\n- Sugerencia de directiva: Tip3\n- Si hay coincidencia, detener procesamiento: No\n- Prioridad: 2\n\nAplicas DLP1 a Site1.\n\n¿Qué sugerencias de directiva aparecerán para File2?",
+  "opciones": {
+    "A": "Solo Tip1",
+    "B": "Solo Tip2",
+    "C": "Solo Tip3",
+    "D": "Tip1 y Tip2 solamente"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "File2 contiene 3 direcciones IP, por lo que coincide con Rule1, Rule2 y Rule3.\n\nLas reglas DLP se evalúan según su prioridad numérica (el número más bajo tiene mayor prioridad) y pueden detener el procesamiento si están configuradas para hacerlo.\n\nRule1 (prioridad 0) coincide, pero no detiene el procesamiento.\nRule2 (prioridad 1) también coincide y está configurada para detener el procesamiento adicional.\n\nDebido a que Rule2 detiene el procesamiento, las reglas de menor prioridad (Rule3) no se evalúan y solo se muestra la sugerencia de directiva asociada a Rule2.\n\n✅ Respuesta correcta: B. Solo Tip2"
+},{
+  "id": 69,
+  "tipo": "yesno",
+  "pregunta": "Tienes un sitio de Microsoft SharePoint Online llamado Site1 que contiene los archivos que se muestran en la siguiente tabla:\n\nFile1.txt – 2 direcciones IP\nFile2.docx – 6 direcciones IP\nFile3.dat – 4 direcciones IP\n\nTienes una directiva de prevención de pérdida de datos (DLP) llamada DLP1 con las siguientes reglas avanzadas:\n\nRule1\n- Contenido contiene: 1 o más direcciones IP\n- Sugerencia de directiva: Tip1\n- Prioridad: 0\n\nRule2\n- Contenido contiene: 2 o más direcciones IP\n- Sugerencia de directiva: Tip2\n- Prioridad: 1\n\nRule3\n- Contenido contiene: 6 o más direcciones IP\n- Sugerencia de directiva: Tip3\n- Prioridad: 2\n\nAplicas DLP1 a Site1.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "69.1",
+      "texto": "File1.txt tiene la sugerencia de directiva Tip1.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "69.2",
+      "texto": "File2.docx tiene la sugerencia de directiva Tip3.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "69.3",
+      "texto": "File3.dat tiene la sugerencia de directiva Tip2.",
+      "respuestaCorrecta": "Sí"
+    }
+  ],
+  "explicacion": "Afirmación 1: No.\nFile1.txt contiene 2 direcciones IP, por lo que coincide con Rule1 (1 o más) y Rule2 (2 o más). Dado que Rule2 tiene prioridad más baja numéricamente que Rule3 y es la coincidencia más específica aplicable, se muestra Tip2, no Tip1.\n\nAfirmación 2: Sí.\nFile2.docx contiene 6 direcciones IP, por lo que coincide con Rule1, Rule2 y Rule3. La regla más específica es Rule3 (6 o más direcciones IP), por lo que se muestra la sugerencia de directiva Tip3.\n\nAfirmación 3: Sí.\nFile3.dat contiene 4 direcciones IP, por lo que coincide con Rule1 y Rule2, pero no con Rule3. Entre Rule1 y Rule2, Rule2 es la regla más específica, por lo que se muestra la sugerencia de directiva Tip2."
+},{
+  "id": 70,
+  "pregunta": "Necesitas probar las funcionalidades de Microsoft Purview Advanced Message Encryption para tu empresa. La prueba debe verificar la siguiente información:\n\n• Los nombres de las plantillas predeterminadas adquiridas\n• El estado de verificación de cifrado y descifrado\n\n¿Qué cmdlet de PowerShell deberías ejecutar?",
+  "opciones": {
+    "A": "Test-OAuthConnectivity",
+    "B": "Test-ClientAccessRule",
+    "C": "Test-IRMConfiguration",
+    "D": "Test-Mailflow"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "El cmdlet **Test-IRMConfiguration** se utiliza para validar la configuración de Information Rights Management (IRM) y Advanced Message Encryption en Microsoft 365.\n\nEste cmdlet permite verificar:\n• Que las plantillas predeterminadas de cifrado estén disponibles\n• El estado de cifrado y descifrado de mensajes\n• La conectividad y el funcionamiento correcto de OME\n\nLos otros cmdlets no validan plantillas de cifrado ni el estado de verificación de Advanced Message Encryption.\n\n✅ Respuesta correcta: C. Test-IRMConfiguration"
+},{
+  "id": 71,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los ámbitos adaptativos que se muestran en la siguiente tabla:\n\nScope1\n- Tipo: Usuarios\n- Consulta: FirstName starts with User\n\nScope2\n- Tipo: Sitios de SharePoint Online\n- Consulta: SiteTitle starts with Site\n\nCreas las siguientes directivas de retención:\n\nRPolicy1\n- Tipo: Adaptativa\n- Ubicación: Scope1\n\nRPolicy2\n- Tipo: Adaptativa\n- Ubicación: Scope2\n\nRPolicy3\n- Tipo: Estática\n- Ubicación: Grupos de Microsoft 365\n\n¿Cuáles directivas de retención admiten un bloqueo de conservación (preservation lock)?",
+  "opciones": {
+    "A": "Solo RPolicy2",
+    "B": "Solo RPolicy3",
+    "C": "Solo RPolicy1 y RPolicy2",
+    "D": "Solo RPolicy1 y RPolicy3",
+    "E": "RPolicy1, RPolicy2 y RPolicy3"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "El bloqueo de conservación (preservation lock) solo es compatible con directivas de retención estáticas en Microsoft Purview.\n\nLas directivas de retención adaptativas (RPolicy1 y RPolicy2) utilizan ámbitos dinámicos que pueden cambiar con el tiempo, por lo que no admiten bloqueos de conservación.\n\nRPolicy3 es una directiva de retención estática aplicada a grupos de Microsoft 365 y sí admite preservation lock.\n\n✅ Respuesta correcta: B. Solo RPolicy3"
+},{
+  "id": 72,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que contiene los dispositivos cliente Windows que se muestran en la siguiente tabla:\n\nDevice1\n- Unido a Microsoft Entra: Sí\n- Configuración: Incorporado a Microsoft Purview\n\nDevice2\n- Unido a Microsoft Entra: Sí\n- Configuración: Incorporado a Microsoft Defender for Endpoint\n\nDevice3\n- Unido a Microsoft Entra: Sí\n- Configuración: Inscrito en Microsoft Intune\n\nDevice4\n- Unido a Microsoft Entra: No\n- Configuración: Inscrito en Microsoft Intune\n\n¿A qué dispositivos puedes aplicar configuraciones de Microsoft 365 Endpoint data loss prevention (Endpoint DLP)?",
+  "opciones": {
+    "A": "Solo Device1",
+    "B": "Solo Device1 y Device2",
+    "C": "Solo Device1 y Device3",
+    "D": "Solo Device1, Device3 y Device4",
+    "E": "Device1, Device2, Device3 y Device4"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Microsoft 365 Endpoint DLP requiere que los dispositivos Windows estén unidos a Microsoft Entra y estén incorporados a Microsoft Purview o a Microsoft Defender for Endpoint.\n\nAnálisis por dispositivo:\n• Device1: Unido a Microsoft Entra y incorporado a Microsoft Purview → Compatible ✅\n• Device2: Unido a Microsoft Entra e incorporado a Microsoft Defender for Endpoint → Compatible ✅\n• Device3: Unido a Microsoft Entra pero solo inscrito en Intune → No compatible ❌\n• Device4: No unido a Microsoft Entra → No compatible ❌\n\nPor lo tanto, las configuraciones de Endpoint DLP solo pueden aplicarse a Device1 y Device2.\n\n✅ Respuesta correcta: B. Solo Device1 y Device2"
+},{
+  "id": 73,
+  "pregunta": "Tienes un tenant de Microsoft 365 que contiene una directiva de etiquetas de retención.\n\nNecesitas configurar la directiva para cumplir con los siguientes requisitos:\n\n• Evitar que la directiva se deshabilite o elimine.\n• Asegurarte de que se puedan agregar nuevas etiquetas.\n• Evitar la eliminación de etiquetas existentes.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Habilitar la administración de riesgos internos.",
+    "B": "Habilitar la opción de registro regulatorio.",
+    "C": "Importar un plan de archivos.",
+    "D": "Crear un bloqueo de conservación."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "El bloqueo de conservación (preservation lock) impide de forma permanente que una directiva de retención se deshabilite o elimine una vez que se activa.\n\nAl mismo tiempo, el bloqueo de conservación permite:\n• Agregar nuevas etiquetas a la directiva.\n• Impedir la eliminación o modificación de etiquetas existentes.\n\nEsto cumple exactamente con los requisitos planteados.\n\nLas otras opciones no proporcionan inmutabilidad a la directiva de retención.\n\n✅ Respuesta correcta: D. Crear un bloqueo de conservación."
+},{
+  "id": 74,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nUn administrador de seguridad recibe un correo electrónico cada vez que ocurre una coincidencia de una directiva de prevención de pérdida de datos (DLP).\n\nNecesitas limitar las notificaciones de alertas únicamente a eventos de DLP que requieran acción.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Desde el portal de Microsoft Purview, modificar la configuración de sugerencias de directiva (Policy Tips) de una directiva DLP.",
+    "B": "Desde el portal de Microsoft Defender, aplicar un filtro a las alertas.",
+    "C": "Desde el portal de Microsoft Purview, modificar el umbral de actividades coincidentes de una directiva de alertas.",
+    "D": "Desde el portal de Microsoft Purview, modificar la configuración de excepciones de usuario (User overrides) de una directiva DLP."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para limitar las notificaciones únicamente a eventos de DLP que realmente requieran acción, debes ajustar el **umbral de actividades coincidentes** dentro de una **directiva de alertas** en Microsoft Purview.\n\nEl umbral permite definir cuántos eventos deben ocurrir antes de que se genere una alerta, lo que reduce alertas de bajo impacto o ruido operativo y garantiza que solo se notifiquen eventos relevantes y accionables.\n\nLas Policy Tips solo informan a los usuarios, los filtros en Defender no controlan el disparo de alertas, y las excepciones de usuario no afectan la generación de notificaciones.\n\n✅ Respuesta correcta: C. Desde el portal de Microsoft Purview, modificar el umbral de actividades coincidentes de una directiva de alertas."
+},{
+  "id": 75,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas crear directivas de retención **estáticas** para las siguientes ubicaciones:\n\n• Chats de Microsoft Teams\n• Correo electrónico de Exchange Online\n• Sitios de SharePoint Online\n• Grupos de Microsoft 365\n• Mensajes de canal de Microsoft Teams\n\n¿Cuál es el número mínimo de directivas de retención necesarias?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4",
+    "E": "5"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "En Microsoft Purview, las directivas de retención **estáticas** deben crearse considerando cómo se agrupan las ubicaciones compatibles:\n\n• Exchange Online puede cubrirse con una sola directiva.\n• SharePoint Online y Grupos de Microsoft 365 pueden cubrirse juntos en una sola directiva.\n• Microsoft Teams requiere dos ubicaciones distintas:\n  - Chats de Teams\n  - Mensajes de canal de Teams\n  Estas ubicaciones pueden incluirse en una misma directiva, pero no junto con Exchange o SharePoint.\n\nPor lo tanto, el número mínimo de directivas necesarias es:\n1. Exchange Online\n2. SharePoint Online + Grupos de Microsoft 365\n3. Chats de Teams + Mensajes de canal de Teams\n\n✅ Respuesta correcta: C. 3"
+},{
+  "id": 76,
+  "pregunta": "Tienes un tipo de información confidencial basado en un clasificador entrenable.\n\nNo estás satisfecho con el resultado del clasificador entrenable.\n\nNecesitas volver a entrenar el clasificador.\n\n¿Qué deberías usar en el portal de Microsoft Purview?",
+  "opciones": {
+    "A": "Explorador de contenido desde Clasificación de datos",
+    "B": "Etiquetas desde Protección de la información",
+    "C": "Etiquetas desde Gobernanza de la información",
+    "D": "Búsqueda de contenido"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para volver a entrenar un clasificador entrenable en Microsoft Purview, se utiliza el Explorador de contenido (Content explorer) desde la sección de Clasificación de datos.\n\nEl Explorador de contenido permite revisar qué contenido está siendo identificado por el clasificador, marcar coincidencias correctas o incorrectas y proporcionar retroalimentación que se usa para mejorar y reentrenar el modelo del clasificador entrenable.\n\nLas etiquetas y la búsqueda de contenido no se utilizan para reentrenar clasificadores entrenables.\n\n✅ Respuesta correcta: A. Explorador de contenido desde Clasificación de datos"
+},{
+  "id": 77,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que utiliza Microsoft Purview.\n\nEstás evaluando el uso de **custom data assessment scans** para identificar el posible uso compartido excesivo de datos en la suscripción.\n\n¿Cuál es el número máximo de elementos que las evaluaciones de datos pueden admitir por ubicación?",
+  "opciones": {
+    "A": "50,000",
+    "B": "100,000",
+    "C": "200,000",
+    "D": "500,000"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Los **custom data assessment scans** de Microsoft Purview admiten hasta **200,000 elementos por ubicación**.\n\nEste es el límite máximo soportado para analizar contenido dentro de una única ubicación (por ejemplo, un sitio de SharePoint o una cuenta de OneDrive) al evaluar riesgos de sobreexposición de datos.\n\n✅ Respuesta correcta: C. 200,000"
+},{
+  "id": 78,
+  "pregunta": "Necesitas recibir una alerta cuando los usuarios compartan documentos confidenciales desde Microsoft OneDrive con cualquier usuario fuera de tu empresa.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Desde el portal de Microsoft Purview, crear una directiva de administración de riesgos internos.",
+    "B": "Desde el portal de Microsoft Defender, crear una directiva de archivos.",
+    "C": "Desde el portal de Microsoft Defender, crear una directiva de actividad.",
+    "D": "Desde el portal de Microsoft Purview, iniciar una investigación de datos."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para recibir alertas cuando los usuarios compartan documentos confidenciales desde OneDrive con usuarios externos, se debe usar una **directiva de actividad** en Microsoft Defender for Cloud Apps.\n\nLas directivas de actividad permiten detectar acciones específicas realizadas por los usuarios, como el uso compartido externo de archivos, y generar alertas en tiempo casi real.\n\nLas directivas de archivos se enfocan en analizar el contenido almacenado, no en la acción de compartir, y ni Insider Risk Management ni las investigaciones de datos generan alertas inmediatas por eventos de uso compartido.\n\n✅ Respuesta correcta: C. Desde el portal de Microsoft Defender, crear una directiva de actividad."
+},{
+  "id": 79,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nLos usuarios tienen dispositivos que ejecutan Windows 11 y están unidos al tenant de Microsoft Entra.\n\nPlaneas crear una directiva de Microsoft Purview Insider Risk Management que detecte cuando un usuario realiza las siguientes acciones:\n\n• Elimina archivos que contienen un tipo de información confidencial (SIT) desde su dispositivo\n• Copia archivos que contienen un SIT a una unidad USB\n• Imprime archivos que contienen un SIT\n\nNecesitas preparar el entorno para admitir la directiva.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Configurar el conector de credenciales físicas.",
+    "B": "Configurar el conector de datos de recursos humanos (HR).",
+    "C": "Crear una directiva de cumplimiento de comunicaciones de Microsoft Purview.",
+    "D": "Incorporar los dispositivos a Microsoft Purview."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para que Microsoft Purview Insider Risk Management pueda detectar acciones realizadas directamente en los dispositivos, como eliminar archivos, copiar datos a unidades USB o imprimir documentos que contienen tipos de información confidencial (SIT), los dispositivos Windows deben estar incorporados a Microsoft Purview.\n\nLa incorporación de dispositivos permite recopilar señales a nivel de endpoint y capturar evidencia forense necesaria para este tipo de escenarios.\n\nLos conectores de HR o de credenciales físicas se utilizan para proporcionar contexto adicional del usuario, pero no habilitan la detección de actividades locales del dispositivo. La administración de cumplimiento de comunicaciones no aplica a eventos de endpoints.\n\n✅ Respuesta correcta: D. Incorporar los dispositivos a Microsoft Purview"
+},{
+  "id": 80,
+  "pregunta": "Tienes una carpeta de Microsoft OneDrive que contiene los archivos que se muestran en la siguiente tabla:\n\n.jpg – 50 archivos\n.docx – 300 archivos\n.txt – 50 archivos\n.zip – 20 archivos\n\nEn Microsoft Defender for Cloud Apps, creas una directiva de archivos para aplicar automáticamente una clasificación.\n\n¿Cuál es el efecto de aplicar la directiva?",
+  "opciones": {
+    "A": "La directiva se aplicará solo a los archivos .docx y .txt. La directiva clasificará los archivos inmediatamente.",
+    "B": "La directiva se aplicará solo a los archivos .docx. La directiva clasificará solo 100 archivos por día.",
+    "C": "La directiva se aplicará a todos los archivos. La directiva clasificará solo 100 archivos por día.",
+    "D": "La directiva se aplicará solo a los archivos .docx y .txt. La directiva clasificará los archivos dentro de 24 horas."
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Las directivas de archivos de Microsoft Defender for Cloud Apps que aplican clasificación automática solo actúan sobre archivos compatibles de Office, como .docx. Además, la clasificación automática tiene un límite operativo de hasta 100 archivos procesados por día por directiva. Por ello, solo los archivos .docx se clasificarán y el proceso estará limitado a 100 archivos diarios."
+},{
+  "id": 81,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nPlaneas usar Microsoft Purview Insider Risk Management para recopilar e investigar evidencia forense.\n\nNecesitas habilitar la captura de evidencia forense.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Configurar el escáner de protección de la información.",
+    "B": "Reclamar capacidad (Claim capacity).",
+    "C": "Habilitar Protección Adaptativa (Adaptive Protection).",
+    "D": "Crear grupos de usuarios prioritarios."
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Para poder capturar y almacenar evidencia forense en Microsoft Purview Insider Risk Management, primero es necesario **reclamar capacidad (claim capacity)**.\n\nLa capacidad define el almacenamiento y los recursos necesarios para recopilar evidencia forense como capturas de archivos, metadatos y actividades del usuario. Sin capacidad reclamada, Insider Risk Management no puede almacenar ni procesar evidencia avanzada.\n\nLas otras opciones son configuraciones posteriores u opcionales:\n• El escáner de protección de la información no habilita evidencia forense.\n• Adaptive Protection depende de señales ya existentes.\n• Los grupos de usuarios prioritarios se usan para segmentación, no para habilitar la recolección de evidencia.\n\n✅ Respuesta correcta: B. Reclamar capacidad (Claim capacity)"
+},{
+  "id": 82,
+  "pregunta": "Tienes una directiva de prevención de pérdida de datos (DLP) que se aplica a la ubicación **Dispositivos**. La directiva protege documentos que contienen números de pasaporte de Estados Unidos.\n\nLos usuarios informan que no pueden cargar documentos a un sitio web de administración de viajes debido a la directiva.\n\nNecesitas asegurarte de que los usuarios puedan cargar los documentos al sitio web de administración de viajes. La solución debe impedir que el contenido protegido se cargue a otras ubicaciones.\n\n¿Qué configuración de Microsoft 365 Endpoint data loss prevention (Endpoint DLP) deberías configurar?",
+  "opciones": {
+    "A": "Service domains",
+    "B": "Unallowed apps",
+    "C": "Unallowed browsers",
+    "D": "File path exclusions"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "La configuración **Service domains** en Endpoint DLP permite definir dominios web confiables a los que se permite cargar contenido protegido.\n\nAl agregar el dominio del sitio web de administración de viajes como un *service domain*, los usuarios podrán cargar documentos protegidos únicamente a ese sitio específico, mientras que el contenido seguirá bloqueado para cualquier otro dominio o ubicación no autorizada.\n\nLas opciones **Unallowed apps** y **Unallowed browsers** bloquean aplicaciones o navegadores completos, lo cual es demasiado restrictivo. **File path exclusions** solo aplica a rutas locales del sistema de archivos y no controla cargas web.\n\n✅ Respuesta correcta: A. Service domains"
+},{
+  "id": 83,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un canal de Microsoft Teams llamado Channel1. Channel1 contiene documentos de investigación y desarrollo.\n\nPlaneas implementar Microsoft 365 Copilot para la suscripción.\n\nNecesitas evitar que el contenido de los archivos almacenados en Channel1 se incluya en las respuestas generadas por Copilot y se muestre a usuarios no autorizados.\n\n¿Qué deberías usar?",
+  "opciones": {
+    "A": "etiquetas de sensibilidad",
+    "B": "una directiva de cumplimiento de comunicaciones",
+    "C": "Microsoft Purview Insider Risk Management",
+    "D": "Microsoft Purview Information Barriers (IBs)"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Microsoft 365 Copilot respeta los permisos y las protecciones configuradas mediante etiquetas de sensibilidad. \n\nAl aplicar etiquetas de sensibilidad a los archivos almacenados en Channel1 —por ejemplo, con cifrado o restricciones de acceso— Copilot solo podrá utilizar ese contenido para generar respuestas a los usuarios que tengan acceso autorizado a los archivos.\n\nLas etiquetas de sensibilidad son el mecanismo recomendado para clasificar y proteger información confidencial y controlar su uso por Copilot.\n\nLas directivas de cumplimiento de comunicaciones sirven para monitoreo, Insider Risk Management para detección de comportamientos riesgosos, y las Information Barriers controlan la comunicación entre usuarios, pero ninguna de esas opciones controla directamente qué contenido puede usar Copilot.\n\n✅ Respuesta correcta: A. etiquetas de sensibilidad"
+},{
+  "id": 84,
+  "pregunta": "Recibes un correo electrónico que contiene una lista de palabras que se usarán para un tipo de información confidencial.\n\nNecesitas crear un archivo que pueda usarse como origen de un diccionario de palabras clave.\n\n¿En qué formato debes guardar la lista?",
+  "opciones": {
+    "A": "un archivo XLSX que contenga una palabra en cada celda de la primera fila",
+    "B": "un archivo XML que contenga una etiqueta de palabra clave por cada palabra",
+    "C": "un archivo de base de datos ACCDB que contenga una tabla llamada Dictionary",
+    "D": "un archivo de texto que tenga una palabra en cada línea"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para crear un diccionario de palabras clave como origen de un tipo de información confidencial en Microsoft Purview, la lista de palabras debe guardarse en un archivo de texto sin formato (.txt) con una palabra o frase por cada línea.\n\nEste es el formato requerido para los diccionarios de palabras clave personalizados y permite que el motor de clasificación procese correctamente cada entrada de forma individual.\n\nLos formatos XLSX, XML o bases de datos no son compatibles como origen directo de un diccionario de palabras clave.\n\n✅ Respuesta correcta: D. un archivo de texto que tenga una palabra en cada línea"
+},
+{
+  "id": 85,
+  "pregunta": "Tienes un tenant de Microsoft 365 que tiene habilitados los clasificadores entrenables.\n\nNecesitas asegurarte de que un usuario llamado User1 pueda crear clasificadores entrenables personalizados. La solución debe seguir el principio de privilegio mínimo.\n\n¿Qué rol deberías asignar a User1?",
+  "opciones": {
+    "A": "Administrador de seguridad",
+    "B": "Administrador de cumplimiento",
+    "C": "Administrador global",
+    "D": "Operador de seguridad"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "La creación y administración de clasificadores entrenables forma parte de las capacidades de cumplimiento y clasificación de datos en Microsoft Purview.\n\nEl rol **Administrador de cumplimiento (Compliance Administrator)** proporciona los permisos necesarios para crear, entrenar y administrar clasificadores entrenables personalizados, sin conceder privilegios excesivos a nivel global o de seguridad.\n\nEl rol Administrador global otorga muchos más permisos de los necesarios, y los roles de seguridad no permiten administrar clasificadores entrenables.\n\n✅ Respuesta correcta: B. Administrador de cumplimiento"
+},{
+  "id": 86,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un usuario llamado User1 y las etiquetas de sensibilidad que se muestran en la siguiente tabla:\n\nLabel1\n- Usuarios autenticados: Ver contenido (VIEW): Concedido\n- Copiar y extraer contenido (EXTRACT): No concedido\n- Exportar contenido (EXPORT): No concedido\n\nLabel2\n- Usuarios autenticados: Ver contenido (VIEW): Concedido\n- Copiar y extraer contenido (EXTRACT): Concedido\n- Exportar contenido (EXPORT): No concedido\n\nLabel3\n- Usuarios autenticados: Ver contenido (VIEW): Concedido\n- Copiar y extraer contenido (EXTRACT): No concedido\n- Exportar contenido (EXPORT): Concedido\n\nPublicas las etiquetas para User1.\n\nLa suscripción contiene los siguientes archivos:\n\nFile1 → Label1\nFile2 → Label2\nFile3 → Label3\n\n¿Qué archivos puede resumir Microsoft 365 Copilot para User1?",
+  "opciones": {
+    "A": "Solo File2",
+    "B": "Solo File3",
+    "C": "Solo File2 y File3",
+    "D": "File1, File2 y File3"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Microsoft 365 Copilot solo puede generar resúmenes de archivos cuando el usuario tiene permiso para **copiar y extraer contenido (EXTRACT)**.\n\nAnálisis por archivo:\n\n• **File1 (Label1)**: User1 solo tiene permiso de visualización (VIEW). No tiene permiso de EXTRACT, por lo que Copilot **no puede** resumir el contenido.\n• **File2 (Label2)**: User1 tiene permisos de VIEW y EXTRACT. Esto permite que Copilot acceda al contenido para generar un resumen.\n• **File3 (Label3)**: Aunque User1 tiene permiso de EXPORT, **no tiene permiso de EXTRACT**, por lo que Copilot **no puede** resumir el archivo.\n\nPor lo tanto, el único archivo que Microsoft 365 Copilot puede resumir para User1 es **File2**.\n\n✅ Respuesta correcta: A. Solo File2"
+},{
+  "id": 87,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un dispositivo llamado Device1.\n\nNecesitas habilitar Microsoft 365 Endpoint data loss prevention (Endpoint DLP) para Device1.\n\n¿Qué deberías hacer primero en el portal de Microsoft Purview?",
+  "opciones": {
+    "A": "Activar el onboarding de dispositivos.",
+    "B": "Habilitar Microsoft Priva Privacy Risk Management.",
+    "C": "Crear un segmento de Microsoft Purview Information Barriers (IBs).",
+    "D": "Agregar un clúster del escáner de Microsoft Purview Information Protection.",
+    "E": "Incorporar Device1 a Microsoft Purview."
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para poder aplicar Endpoint DLP a cualquier dispositivo, primero se debe **activar el onboarding de dispositivos** en el portal de Microsoft Purview.\n\nEste paso habilita a nivel de tenant la capacidad de incorporar dispositivos Windows para escenarios de Endpoint DLP. Solo después de activar esta opción es posible incorporar dispositivos individuales como Device1.\n\nAnálisis de opciones:\n• **A** ✅ Activa la funcionalidad base requerida para Endpoint DLP.\n• B ❌ No está relacionado con DLP de endpoints.\n• C ❌ Information Barriers no habilita DLP.\n• D ❌ El escáner se usa para repositorios locales (on‑premises), no endpoints.\n• E ❌ La incorporación del dispositivo es un paso posterior.\n\n✅ Respuesta correcta: A. Activar el onboarding de dispositivos."
+},{
+  "id": 88,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que usa un dominio llamado contoso.com.\n\nUn usuario llamado User1 envía correos electrónicos con vínculo (link‑based), con marca personalizada y cifrados mediante Microsoft Purview Advanced Message Encryption a los destinatarios que se muestran en la siguiente tabla:\n\nRecipient1 – Recipient1@contoso.com\nRecipient2 – Recipient2@fabrikam.onmicrosoft.com\nRecipient3 – Recipient3@outlook.com\nRecipient4 – Recipient4@gmail.com\n\n¿Para qué destinatarios puede User1 revocar los correos electrónicos?",
+  "opciones": {
+    "A": "Solo Recipient1",
+    "B": "Solo Recipient4",
+    "C": "Solo Recipient1 y Recipient2",
+    "D": "Solo Recipient3 y Recipient4",
+    "E": "Recipient1, Recipient2, Recipient3 y Recipient4"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "La revocación de correos electrónicos en Microsoft Purview Advanced Message Encryption solo es posible para destinatarios **externos** que acceden al contenido mediante el **portal de Office Message Encryption (OME)**, es decir, destinatarios que usan proveedores externos como Gmail.\n\nAnálisis por destinatario:\n\n• **Recipient1 (contoso.com)**: Usuario interno. No usa el portal OME → No se puede revocar.\n• **Recipient2 (fabrikam.onmicrosoft.com)**: Tenant de Microsoft 365. Usa cifrado nativo → No se puede revocar.\n• **Recipient3 (outlook.com)**: Usa Outlook.com con soporte de Microsoft → No usa portal OME → No se puede revocar.\n• **Recipient4 (gmail.com)**: Proveedor externo. Accede mediante portal OME → ✅ Sí se puede revocar.\n\nPor lo tanto, User1 solo puede revocar el correo enviado a **Recipient4**.\n\n✅ Respuesta correcta: B. Solo Recipient4"
+},{
+  "id": 89,
+  "tipo": "yesno",
+  "pregunta": "Tienes un sitio de Microsoft SharePoint Online llamado Site1 con los siguientes usuarios:\n\n• User1: Owner\n• User2: Member\n\nCreas las siguientes etiquetas de retención:\n\nRetention1\n- Período: 4 años\n- Acción: Conservar solamente\n- Basado en: Cuando el archivo fue etiquetado\n\nRetention2\n- Período: 2 años\n- Acción: Conservar y eliminar\n- Basado en: Cuando el archivo fue etiquetado\n\nPublicas las etiquetas en Site1.\n\nEl 1 de marzo de 2025, asignas las etiquetas a los siguientes archivos:\n\n• File1 → Retention1\n• File2 → Retention2\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "89.1",
+      "texto": "User1 puede eliminar File1 el 10 de marzo de 2025.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "89.2",
+      "texto": "User2 puede eliminar File1 el 10 de marzo de 2029.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "89.3",
+      "texto": "User2 puede editar File2 el 15 de marzo de 2027.",
+      "respuestaCorrecta": "Sí"
+    }
+  ],
+  "explicacion": "Afirmación 1: No.\nFile1 tiene aplicada la etiqueta Retention1 con acción \"Conservar solamente\" durante 4 años a partir del 1 de marzo de 2025. Durante el período de retención, el archivo no puede eliminarse, incluso por el propietario del sitio.\n\nAfirmación 2: Sí.\nEl período de retención de Retention1 finaliza el 1 de marzo de 2029. Después de esa fecha, File1 deja de estar protegido por retención y puede eliminarse por un usuario con permisos adecuados, como User2.\n\nAfirmación 3: Sí.\nFile2 tiene aplicada Retention2 (retener y eliminar) por 2 años desde el 1 de marzo de 2025. El archivo se elimina automáticamente hasta el 1 de marzo de 2027. El 15 de marzo de 2027 el archivo ya no está bajo retención, por lo que User2 puede editarlo."
+},
+{
+  "id": 90,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nConfiguras una directiva de Microsoft Purview Insider Risk Management llamada Policy1.\n\nNecesitas asegurarte de recibir recomendaciones en tiempo real sobre cómo configurar los umbrales de indicadores para Policy1. La solución debe garantizar que las recomendaciones se basen en la actividad del usuario de los últimos 10 días.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Crear un conector de indicadores de Insider Risk.",
+    "B": "Configurar la configuración de uso compartido de datos de Insider Risk Management.",
+    "C": "Crear una directiva de prevención de pérdida de datos (DLP).",
+    "D": "Habilitar el análisis de Insider Risk Management."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Las recomendaciones en tiempo real para configurar umbrales de indicadores en Microsoft Purview Insider Risk Management dependen de **Insider Risk Management analytics**.\n\nAl habilitar el análisis (analytics), el servicio analiza automáticamente la actividad reciente de los usuarios (incluidos los últimos 10 días) y proporciona sugerencias dinámicas para ajustar los umbrales de los indicadores dentro de las directivas.\n\nSin el análisis habilitado, no se generan recomendaciones automáticas basadas en el comportamiento real de los usuarios.\n\nLas otras opciones no habilitan el motor de recomendaciones:\n• Los conectores solo proporcionan señales adicionales.\n• La configuración de uso compartido controla visibilidad entre soluciones.\n• Las directivas DLP no influyen en las recomendaciones de Insider Risk.\n\n✅ Respuesta correcta: D. Habilitar el análisis de Insider Risk Management"
+},{
+  "id": 91,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los siguientes recursos:\n\nUsuarios y grupos:\n• User1: Usuario (no es miembro de ningún grupo)\n• User2: Usuario (miembro de Group1)\n• Group1: Grupo\n\nTienes un dispositivo con Windows 11 llamado Device1 que tiene instalado el cliente de Microsoft Purview Information Protection.\n\nDevice1 contiene los siguientes recursos:\n• File1.png en C:\\Temp\n• File2.docx en D:\\Folder1\n• Folder2 (carpeta) en D:\\\n\nPublicas una etiqueta de sensibilidad llamada Label1 para User1 y Group1.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "91.1",
+      "texto": "User1 puede aplicar Label1 a File1.png usando el cliente de Information Protection.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "91.2",
+      "texto": "User1 puede aplicar Label1 a Folder2 usando el cliente de Information Protection.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "91.3",
+      "texto": "User1 puede aplicar Label1 a File2.docx usando el cliente de Information Protection.",
+      "respuestaCorrecta": "Sí"
+    }
+  ],
+  "explicacion": "Afirmación 1: Sí.\nEl cliente de Microsoft Purview Information Protection permite aplicar etiquetas de sensibilidad a archivos individuales, incluidos tipos de archivo genéricos como imágenes (.png). Dado que Label1 fue publicada directamente a User1, el usuario puede aplicarla a File1.png.\n\nAfirmación 2: No.\nEl cliente de Information Protection no admite la aplicación de etiquetas de sensibilidad directamente a carpetas. Las etiquetas solo se pueden aplicar a archivos, por lo que User1 no puede etiquetar Folder2.\n\nAfirmación 3: Sí.\nLos archivos de Microsoft Office, como .docx, son totalmente compatibles con etiquetas de sensibilidad. Como Label1 está publicada para User1, el usuario puede aplicar la etiqueta a File2.docx mediante el cliente de Information Protection."
+},{
+  "id": 92,
+  "pregunta": "Creas una etiqueta de sensibilidad que cifra datos de correo electrónico.\n\nLos usuarios informan que no pueden usar la etiqueta en Outlook en la web para proteger los mensajes de correo electrónico que envían.\n\nNecesitas asegurarte de que los usuarios puedan usar la nueva etiqueta para proteger su correo electrónico.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Crear una directiva de etiquetas",
+    "B": "Esperar seis horas y pedir a los usuarios que vuelvan a intentarlo",
+    "C": "Crear un nuevo tipo de información confidencial",
+    "D": "Modificar el orden de prioridad de las directivas de etiquetas"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Las etiquetas de sensibilidad solo están disponibles para los usuarios cuando se publican mediante una **directiva de etiquetas**.\n\nCrear la etiqueta por sí sola no la hace visible ni utilizable en aplicaciones como Outlook en la web. Es obligatorio crear o actualizar una directiva de etiquetas que publique la etiqueta a los usuarios o grupos correspondientes.\n\nEsperar no resolverá el problema si no existe una directiva, los tipos de información confidencial no están relacionados con la visibilidad de etiquetas, y cambiar la prioridad solo aplica cuando existen varias directivas superpuestas.\n\n✅ Respuesta correcta: A. Crear una directiva de etiquetas"
+},{
+  "id": 93,
+  "pregunta": "Tienes una suscripción Microsoft 365 E5 que usa Microsoft Purview.\n\nEstás creando un clasificador de coincidencia exacta de datos (Exact Data Match, EDM) llamado EDM1.\n\nPara EDM1, cargas un archivo de esquema que contiene los siguientes campos:\n\n• PP – Modo de coincidencia: EU Passport Number\n• Name – Modo de coincidencia: All Full Names\n• DateOfBirth – Modo de coincidencia: Single-token\n• AccountNumber – Modo de coincidencia: Multi-token\n\n¿Cuál es el número máximo de elementos primarios (primary elements) que puede tener EDM1?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "En los clasificadores Exact Data Match (EDM) de Microsoft Purview, pueden definirse **hasta dos elementos primarios**.\n\nLos elementos primarios son los campos clave utilizados para identificar de forma única un registro dentro del conjunto de datos estructurados. Aunque el esquema puede contener múltiples campos (primarios y secundarios), el servicio limita a **dos** los campos que pueden marcarse como elementos primarios.\n\nPor lo tanto, el número máximo de elementos primarios que puede tener EDM1 es **2**.\n\n✅ Respuesta correcta: B. 2"
+},{
+  "id": 94,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que contiene un usuario llamado User1. User1 tiene asignado el rol Administrador de cumplimiento.\n\nUser1 no puede ver la expresión regular en el tipo de información confidencial **IP Address**.\n\nNecesitas asegurarte de que User1 pueda ver la expresión regular.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Asignar a User1 el rol Lector global.",
+    "B": "Asignar a User1 al grupo de roles Revisor.",
+    "C": "Crear una copia del tipo de información confidencial IP Address e indicar a User1 que edite la copia.",
+    "D": "Indicar a User1 que use la función Probar (Test) en el tipo de información confidencial."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Los tipos de información confidencial integrados (built‑in), como **IP Address**, no permiten que se visualicen ni editen sus expresiones regulares, incluso para administradores de cumplimiento.\n\nPara que User1 pueda ver la expresión regular, es necesario **crear una copia personalizada** del tipo de información confidencial. En los tipos personalizados, la expresión regular sí es visible y editable para los usuarios con permisos adecuados.\n\nAsignar más roles, usar la función Test o roles de solo lectura no permite visualizar la expresión regular de un SIT integrado.\n\n✅ Respuesta correcta: C. Crear una copia del tipo de información confidencial IP Address e indicar a User1 que edite la copia."
+},{
+  "id": 95,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que usa Prevención de pérdida de datos (DLP) para proteger información confidencial.\n\nTienes un documento llamado Form.docx.\n\nPlaneas usar PowerShell para crear una huella digital de documento basada en Form.docx.\n\nNecesitas conectarte primero a la suscripción.\n\n¿Qué cmdlet deberías ejecutar?",
+  "opciones": {
+    "A": "Connect-IPPSSession",
+    "B": "Connect-SPOService",
+    "C": "Connect-ExchangeOnline",
+    "D": "Connect-MgGraph"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "La creación de huellas digitales de documentos (document fingerprinting) para DLP se administra desde Microsoft Purview (portal de cumplimiento).\n\nPara trabajar con DLP, tipos de información confidencial y huellas digitales mediante PowerShell, es obligatorio conectarse al servicio de cumplimiento de Microsoft 365 utilizando el cmdlet **Connect-IPPSSession**.\n\nLos otros cmdlets se utilizan para:\n• Connect-SPOService: administración de SharePoint\n• Connect-ExchangeOnline: administración de Exchange\n• Connect-MgGraph: Microsoft Graph\n\nNinguno de ellos permite administrar huellas digitales de documentos en DLP.\n\n✅ Respuesta correcta: A. Connect-IPPSSession"
+},{
+  "id": 96,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nEstás implementando Microsoft Purview Insider Risk Management.\n\nNecesitas maximizar la cantidad de datos históricos que se recopilan cuando se activa un evento.\n\n¿Cuál es el número máximo de días de datos históricos que se pueden recopilar?",
+  "opciones": {
+    "A": "30",
+    "B": "60",
+    "C": "90",
+    "D": "180"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Microsoft Purview Insider Risk Management permite recopilar datos históricos previos a la activación de un evento para proporcionar contexto adicional durante una investigación.\n\nEl período máximo de datos históricos que se puede recopilar es de **90 días**. Este valor es el límite superior configurable y permite maximizar la visibilidad de la actividad del usuario antes de que ocurra el evento de riesgo.\n\n✅ Respuesta correcta: C. 90"
+},{
+  "id": 97,
+  "pregunta": "Necesitas cumplir con los requisitos técnicos para la creación de etiquetas de sensibilidad.\n\n¿A qué usuario o usuarios debes asignar el rol **Administrador de etiquetas de sensibilidad (Sensitivity Label Administrator)**?",
+  "opciones": {
+    "A": "Solo Admin1",
+    "B": "Solo Admin1 y Admin4",
+    "C": "Solo Admin1 y Admin5",
+    "D": "Solo Admin1, Admin2 y Admin3",
+    "E": "Solo Admin1, Admin2, Admin4 y Admin5"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Para cumplir con los requisitos técnicos de creación y administración de etiquetas de sensibilidad, el rol **Sensitivity Label Administrator** debe asignarse únicamente a los usuarios que participarán directamente en la creación, configuración y administración de dichas etiquetas.\n\nDe acuerdo con el escenario, los usuarios que requieren este rol son **Admin1, Admin2 y Admin3**, mientras que los demás administradores no necesitan capacidades de administración de etiquetas.\n\nAsignar el rol solo a estos usuarios respeta el principio de privilegio mínimo y cumple con los requisitos funcionales.\n\n✅ Respuesta correcta: D. Admin1, Admin2 y Admin3 únicamente"
+},{
+  "id": 98,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene cuatro usuarios llamados User1, User2, User3 y User4 y un archivo llamado File1.docx. File1 tiene aplicada una etiqueta de sensibilidad configurada como se muestra en la siguiente tabla:\n\nUser1 – Owner\nUser2 – Editor\nUser3 – Restricted Editor\nUser4 – Viewer\n\n¿Quiénes pueden resumir File1 mediante Microsoft 365 Copilot?",
+  "opciones": {
+    "A": "Solo User1",
+    "B": "Solo User1 y User2",
+    "C": "Solo User1, User2 y User3",
+    "D": "User1, User2, User3 y User4"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Microsoft 365 Copilot solo puede resumir documentos para los usuarios que tengan permisos suficientes para **extraer contenido** del archivo.\n\nAnálisis por usuario:\n• User1 (Owner): tiene permisos completos, incluida la capacidad de copiar y extraer contenido → ✅ puede resumir.\n• User2 (Editor): tiene permisos de edición y extracción de contenido → ✅ puede resumir.\n• User3 (Restricted Editor): no tiene permisos de extracción de contenido → ❌ no puede resumir.\n• User4 (Viewer): solo puede visualizar el archivo, sin permisos de extracción → ❌ no puede resumir.\n\nPor lo tanto, únicamente **User1 y User2** pueden usar Microsoft 365 Copilot para resumir File1.\n\n✅ Respuesta correcta: B. User1 y User2 únicamente"
+},{
+  "id": 99,
+  "pregunta": "Tienes un tenant de Microsoft 365 que usa Microsoft Purview Message Encryption.\n\nNecesitas asegurarte de que cualquier correo electrónico que contenga archivos adjuntos y se envíe a user1@contoso.com se cifre automáticamente mediante Microsoft Purview Message Encryption.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Desde el centro de administración de Exchange, crear una regla de flujo de correo.",
+    "B": "Desde el centro de administración de Exchange, crear una nueva directiva de uso compartido.",
+    "C": "Desde el portal de Microsoft Defender, crear una directiva de Safe Attachments.",
+    "D": "Desde el portal de Microsoft Purview, configurar una directiva de etiquetado automático de retención."
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Para aplicar Microsoft Purview Message Encryption de forma automática a los correos electrónicos que cumplen condiciones específicas —como contener archivos adjuntos y tener un destinatario concreto— se debe usar una **regla de flujo de correo (mail flow rule)** en Exchange Online.\n\nLas reglas de flujo de correo permiten:\n• Detectar mensajes con archivos adjuntos\n• Evaluar destinatarios específicos (por ejemplo, user1@contoso.com)\n• Aplicar automáticamente acciones como **cifrar el mensaje** usando Message Encryption\n\nLas directivas de uso compartido, Safe Attachments y las directivas de retención no cifran correos electrónicos de manera automática según condiciones del mensaje.\n\n✅ Respuesta correcta: A. Desde el centro de administración de Exchange, crear una regla de flujo de correo."
+},{
+  "id": 100,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nPlaneas implementar Microsoft Purview Insider Risk Management para usuarios que administran datos confidenciales asociados a un proyecto.\n\nNecesitas crear una directiva de protección para dichos usuarios. La solución debe cumplir los siguientes requisitos:\n\n• Minimizar el impacto en los usuarios que NO forman parte del proyecto.\n• Minimizar el esfuerzo administrativo.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Desde el portal de Microsoft Purview, crear una directiva de administración de riesgos internos.",
+    "B": "Desde el centro de administración de Microsoft Entra, crear un grupo de seguridad.",
+    "C": "Desde el centro de administración de Microsoft Entra, crear una directiva de riesgo de usuario.",
+    "D": "Desde el portal de Microsoft Purview, crear un grupo de usuarios prioritarios."
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Para minimizar el impacto en usuarios que no forman parte del proyecto y reducir el esfuerzo administrativo, el primer paso es crear un **grupo de seguridad en Microsoft Entra** que contenga únicamente a los usuarios del proyecto.\n\nEste grupo puede reutilizarse directamente como ámbito (scope) al crear la directiva de Insider Risk Management en Microsoft Purview, asegurando que la protección se aplique solo a los usuarios relevantes.\n\nCrear primero la directiva sin definir claramente el grupo aumentaría el impacto y la complejidad administrativa, y los grupos de usuarios prioritarios están pensados para escenarios de alto riesgo global, no para segmentación por proyecto.\n\n✅ Respuesta correcta: B. Desde el centro de administración de Microsoft Entra, crear un grupo de seguridad."
+},{
+  "id": 101,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nLos usuarios acceden a su buzón mediante las siguientes aplicaciones:\n\n• Outlook para Microsoft 365 (cliente de escritorio)\n• Outlook en la web\n• Outlook Mobile (iOS, Android)\n\nCreas una directiva de Prevención de pérdida de datos (DLP) llamada DLP1 con la siguiente configuración:\n\n• Ubicación: Correo electrónico de Exchange\n• Estado: Activada\n• Notificaciones al usuario: Activadas\n• Notificar a los usuarios con una sugerencia de directiva (Policy tip): Habilitado\n\n¿Qué aplicaciones muestran una sugerencia de directiva cuando el contenido coincide con DLP1?",
+  "opciones": {
+    "A": "Solo Outlook para Microsoft 365",
+    "B": "Solo Outlook en la web",
+    "C": "Outlook para Microsoft 365 y Outlook en la web solamente",
+    "D": "Outlook para Microsoft 365 y Outlook Mobile (iOS, Android) solamente",
+    "E": "Outlook para Microsoft 365, Outlook en la web y Outlook Mobile (iOS, Android)"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Las sugerencias de directiva (policy tips) de DLP para correo electrónico se muestran únicamente en:\n\n• Outlook para Microsoft 365 (cliente de escritorio)\n• Outlook en la web\n\nOutlook Mobile (iOS y Android) **no admite** la visualización de sugerencias de directiva de DLP.\n\nPor lo tanto, cuando el contenido de un correo electrónico coincide con DLP1, las policy tips solo se muestran en Outlook para Microsoft 365 y Outlook en la web.\n\n✅ Respuesta correcta: C. Outlook para Microsoft 365 y Outlook en la web solamente"
+},{
+  "id": 102,
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 que usa Microsoft Teams y contiene dos usuarios llamados User1 y User2.\n\nCreas una directiva de prevención de pérdida de datos (DLP) que se aplica a la ubicación **Mensajes de chat y canal de Teams** para User1 y User2.\n\n¿Qué entidades de Microsoft Teams tendrán protección DLP?",
+  "opciones": {
+    "A": "Solo chats 1:1 / 1:n y canales generales",
+    "B": "Solo chats 1:1 / 1:n y canales privados",
+    "C": "Chats 1:1 / 1:n, canales generales y canales privados"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Cuando una directiva DLP se aplica a la ubicación **Mensajes de chat y canal de Teams**, Microsoft Purview protege:\n\n• Chats 1:1 y 1:n (chats privados entre usuarios)\n• Mensajes en **canales privados**\n\nLos **canales estándar (generales)** no están cubiertos por esta ubicación de DLP, ya que el contenido de los canales estándar se almacena y protege mediante las ubicaciones de SharePoint y OneDrive.\n\nPor lo tanto, solo los chats 1:1 / 1:n y los canales privados tendrán protección DLP en este escenario.\n\n✅ Respuesta correcta: B. Solo chats 1:1 / 1:n y canales privados"
+},{
+  "id": 103,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene dos usuarios llamados User1 y User2.\n\nEl 1 de enero creas una etiqueta de sensibilidad con la siguiente configuración:\n\n• Nombre: Label1\n• Asignar permisos ahora o dejar que los usuarios decidan: Asignar permisos ahora\n• El acceso de los usuarios al contenido expira: Después de 21 días\n• Asignar permisos a usuarios y grupos específicos: Coautor – User1 y User2\n\nEl 2 de enero publicas Label1 a los usuarios.\n\nEl 3 de enero, User1 crea un documento de Microsoft Word llamado Doc1 y aplica Label1.\n\nEl 4 de enero, User2 edita Doc1.\n\nEl 15 de enero, aumentas el período de expiración de contenido de Label1 a 28 días.\n\n¿Cuándo expirará el acceso a Doc1 para User2?",
+  "opciones": {
+    "A": "23 de enero",
+    "B": "24 de enero",
+    "C": "25 de enero",
+    "D": "31 de enero"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "La expiración del acceso configurada en una etiqueta de sensibilidad se evalúa **desde el momento en que la etiqueta se aplica al documento**, no desde la fecha de creación de la etiqueta ni desde ediciones posteriores.\n\nDatos clave del escenario:\n• Label1 se aplica a Doc1 el **3 de enero**.\n• Originalmente, la expiración era de **21 días**, lo que habría resultado en el **24 de enero**.\n• El 15 de enero, el período de expiración se amplía a **28 días**.\n\nCuando se amplía el período de expiración de una etiqueta de sensibilidad, el nuevo valor **sí se aplica** a los documentos ya etiquetados si la expiración aún no se ha alcanzado.\n\nPor lo tanto:\n3 de enero + 28 días = **24 de enero**.\n\n✅ Respuesta correcta: **B. 24 de enero**"
+},{
+  "id": 104,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que usa Microsoft Teams.\n\nPlaneas implementar etiquetas de sensibilidad.\n\nNecesitas asegurarte de que puedas ver y aplicar etiquetas de sensibilidad a nuevos sitios de Microsoft Teams.\n\n¿Qué deberías hacer primero?",
+  "opciones": {
+    "A": "Ejecutar el cmdlet Set-SPOSite.",
+    "B": "Crear una nueva etiqueta de sensibilidad con alcance a Grupos y sitios.",
+    "C": "Configurar la opción EnableMIPLabels en Microsoft Entra ID.",
+    "D": "Ejecutar el cmdlet Execute-AzureAdLabelSync."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para que las etiquetas de sensibilidad puedan aplicarse a grupos de Microsoft 365 y a sitios de Microsoft Teams, primero es necesario **habilitar la integración de etiquetas de Microsoft Information Protection (MIP)** en el tenant.\n\nEsto se logra configurando la opción **EnableMIPLabels** en Microsoft Entra ID. Sin esta configuración, las etiquetas de sensibilidad con alcance a **Groups & sites** no estarán disponibles para su uso en Teams ni en los sitios de SharePoint asociados.\n\nUna vez habilitada esta opción, ya es posible crear y aplicar etiquetas de sensibilidad a nuevos equipos de Microsoft Teams.\n\n✅ Respuesta correcta: C. Configurar la opción EnableMIPLabels en Microsoft Entra ID"
+},{
+  "id": 105,
+  "pregunta": "Tienes un sitio de Microsoft SharePoint Online llamado Site1 que contiene una biblioteca de documentos con más de 1,000 documentos. Algunos de los documentos son currículums de solicitantes de empleo y todos los documentos están en inglés.\n\nPlaneas aplicar automáticamente una etiqueta de sensibilidad a cualquier documento identificado como currículum. Solo los documentos que contengan experiencia laboral, educación y logros deben etiquetarse automáticamente.\n\nNecesitas identificar y categorizar los currículums. La solución debe minimizar el esfuerzo administrativo.\n\n¿Qué deberías incluir en la solución?",
+  "opciones": {
+    "A": "un clasificador entrenable",
+    "B": "un diccionario de palabras clave",
+    "C": "una función",
+    "D": "un clasificador de coincidencia exacta de datos (EDM)"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Un **clasificador entrenable** de Microsoft Purview es la opción más adecuada para identificar documentos complejos como currículums, ya que analiza el contenido semántico del documento y reconoce patrones como experiencia laboral, educación y logros.\n\nEste enfoque minimiza el esfuerzo administrativo porque no requiere mantener listas extensas de palabras clave ni conjuntos de datos estructurados, y es ideal para grandes volúmenes de documentos no estructurados en un mismo idioma.\n\nLos diccionarios de palabras clave y las funciones requieren mantenimiento manual y no son tan precisos para identificar documentos completos como currículums, mientras que EDM está diseñado para datos estructurados.\n\n✅ Respuesta correcta: A. un clasificador entrenable"
+},{
+  "id": 106,
+  "pregunta": "Tienes una suscripción de Microsoft 365 que contiene 100 usuarios y un grupo de Microsoft 365 llamado Group1.\n\nTodos los usuarios tienen dispositivos con Windows 11 y utilizan Microsoft SharePoint Online y Exchange Online.\n\nUna etiqueta de sensibilidad llamada Label1 se publica como la etiqueta predeterminada para Group1.\n\nAgregas dos subetiquetas llamadas Sublabel1 y Sublabel2 a Label1.\n\nNecesitas asegurarte de que la configuración de Sublabel1 se aplique de forma predeterminada a Group1.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Modificar la directiva de Label1.",
+    "B": "Duplicar todas las configuraciones de Sublabel1 en Label1.",
+    "C": "Eliminar la directiva de Label1 y publicar Sublabel1.",
+    "D": "Cambiar el orden de Sublabel1."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Las **subetiquetas no pueden configurarse como etiquetas predeterminadas** para grupos de Microsoft 365.\n\nSi se requiere que la configuración de **Sublabel1** se aplique automáticamente como valor predeterminado a Group1, la subetiqueta debe publicarse como una etiqueta independiente.\n\nPor ello, es necesario eliminar la directiva que publica Label1 y crear/publicar una nueva directiva que publique directamente **Sublabel1** como etiqueta predeterminada para el grupo.\n\nCambiar el orden de las subetiquetas o modificar la directiva existente no hará que una subetiqueta se convierta en predeterminada.\n\n✅ Respuesta correcta: C. Eliminar la directiva de Label1 y publicar Sublabel1."
+},{
+  "id": 107,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nNecesitas personalizar el correo electrónico cifrado para la suscripción. La solución debe cumplir los siguientes requisitos:\n\n• Garantizar que cuando se envíe un correo electrónico cifrado, el mensaje incluya el logotipo de la empresa.\n• Minimizar el esfuerzo administrativo.\n\n¿Qué cmdlet de PowerShell deberías ejecutar?",
+  "opciones": {
+    "A": "Set-IRMConfiguration",
+    "B": "Set-OMEConfiguration",
+    "C": "Set-RMSTemplate",
+    "D": "New-OMEConfiguration"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Para personalizar el correo electrónico cifrado con Microsoft Purview Message Encryption e incluir el logotipo de la empresa con el menor esfuerzo administrativo, se debe modificar la configuración predeterminada de Office Message Encryption (OME).\n\nEl cmdlet **Set-OMEConfiguration** permite actualizar la plantilla de marca predeterminada (por ejemplo, agregar un logotipo, colores corporativos y texto personalizado) sin necesidad de crear plantillas adicionales.\n\n• **Set-IRMConfiguration** administra IRM de forma general, no la marca de OME.\n• **Set-RMSTemplate** se utiliza para plantillas de Rights Management, no para OME.\n• **New-OMEConfiguration** crea una nueva plantilla de marca, lo que incrementa el esfuerzo administrativo innecesariamente.\n\n✅ Respuesta correcta: **B. Set-OMEConfiguration**"
+},{
+  "id": 108,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas habilitar la compatibilidad con etiquetas de sensibilidad en Microsoft SharePoint Online.\n\n¿Qué deberías usar?",
+  "opciones": {
+    "A": "el portal de Microsoft Purview",
+    "B": "el centro de administración de Microsoft Entra",
+    "C": "el centro de administración de SharePoint",
+    "D": "el centro de administración de Microsoft 365"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para habilitar el soporte de etiquetas de sensibilidad en **Microsoft SharePoint Online**, la configuración debe realizarse desde el **centro de administración de SharePoint**.\n\nEn este portal se habilita la opción que permite que SharePoint y OneDrive reconozcan y apliquen etiquetas de sensibilidad a sitios y documentos.\n\nNi el portal de Microsoft Purview ni los centros de administración de Entra o Microsoft 365 permiten habilitar esta integración específica a nivel de SharePoint.\n\n✅ Respuesta correcta: C. el centro de administración de SharePoint"
+},
+{
+  "id": 109,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que tiene una etiqueta de sensibilidad llamada Sensitivity1.\n\nPlaneas crear una directiva de etiquetado automático que aplique Sensitivity1 a los buzones de Microsoft Exchange Online.\n\nEl 1 de febrero creas la directiva de etiquetado automático y habilitas el modo de simulación con la configuración predeterminada. No se realizan modificaciones a la directiva mientras está en modo de simulación.\n\n¿Cuándo se activará (se pondrá en estado On) la directiva por primera vez?",
+  "opciones": {
+    "A": "2 de febrero",
+    "B": "6 de febrero",
+    "C": "15 de febrero",
+    "D": "Nunca"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Las directivas de etiquetado automático **no se activan automáticamente** después del modo de simulación.\n\nCuando una directiva se crea en **modo de simulación**, esta permanece en dicho estado hasta que un administrador la cambie explícitamente a **modo Activo (On)** desde el portal de Microsoft Purview.\n\nSi no se realizan modificaciones ni se cambia manualmente el estado de la directiva, **nunca se activa**, independientemente del tiempo transcurrido.\n\nPor lo tanto, en este escenario, la directiva **nunca se pondrá en estado On**.\n\n✅ Respuesta correcta: D. Nunca"
+},{
+  "id": 110,
+  "pregunta": "Estás creando una directiva de Prevención de pérdida de datos (DLP) que se aplicará a todas las ubicaciones disponibles, excepto a espacios de trabajo de Fabric y Power BI.\n\nConfiguras una regla DLP avanzada dentro de la directiva.\n\n¿Qué tipo de condición puedes usar en la regla?",
+  "opciones": {
+    "A": "Tipo de información confidencial",
+    "B": "Consulta de búsqueda de contenido",
+    "C": "Etiqueta de sensibilidad",
+    "D": "Palabras clave"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Las **reglas DLP avanzadas** en Microsoft Purview admiten condiciones basadas en **Tipos de información confidencial (Sensitive Information Types)**, como números de tarjetas de crédito, identificadores personales o tipos personalizados.\n\nLas opciones de **consulta de búsqueda de contenido** y **palabras clave** no están disponibles como condiciones directas en reglas DLP avanzadas, y las **etiquetas de sensibilidad** no se usan como condición primaria en este contexto.\n\nPor lo tanto, el tipo de condición que puedes usar en la regla es:\n✅ A. Tipo de información confidencial"
+},
+{
+  "id": 111,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un sitio de Microsoft SharePoint Online llamado Site1 y las siguientes directivas de prevención de pérdida de datos (DLP):\n\nDLP1 – Prioridad: 0 – Regla: Rule1\nDLP2 – Prioridad: 1 – Regla: Rule2\nDLP3 – Prioridad: 2 – Regla: Rule3\nDLP4 – Prioridad: 3 – Regla: Rule4\n\nLas reglas están configuradas de la siguiente manera:\n\nRule1:\n- Notificaciones al usuario: Activadas\n- Sugerencia de directiva: Tip1\n- Detener procesamiento adicional si hay coincidencia: Habilitado\n\nRule2:\n- Notificaciones al usuario: Activadas\n- Sugerencia de directiva: Tip2\n- Detener procesamiento adicional si hay coincidencia: Deshabilitado\n\nRule3:\n- Notificaciones al usuario: Activadas\n- Sugerencia de directiva: Tip3\n- Detener procesamiento adicional si hay coincidencia: Habilitado\n\nRule4:\n- Notificaciones al usuario: Activadas\n- Sugerencia de directiva: Tip4\n- Detener procesamiento adicional si hay coincidencia: Deshabilitado\n\nTodas las directivas están asignadas a Site1.\n\nNecesitas asegurarte de que, si un usuario carga un documento en Site1 que coincide con **todas** las reglas, el usuario vea la sugerencia de directiva **Tip2**.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Habilitar el procesamiento adicional de directivas si hay coincidencia con Rule1.",
+    "B": "Impedir el procesamiento adicional de directivas si hay coincidencia con Rule2.",
+    "C": "Cambiar la prioridad de DLP2 a 3.",
+    "D": "Cambiar la prioridad de DLP2 a 0."
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "Las directivas DLP se evalúan según su prioridad numérica, donde **0 es la prioridad más alta**.\n\nActualmente, DLP1 (Rule1) tiene prioridad 0 y está configurada para **detener el procesamiento adicional**, lo que impide que se evalúen las demás reglas cuando hay una coincidencia.\n\nPara que la sugerencia **Tip2** (Rule2) sea la que se muestre cuando el contenido coincide con todas las reglas, **Rule2 debe evaluarse primero**.\n\nAl cambiar la prioridad de **DLP2 a 0**, Rule2 se convierte en la primera regla evaluada y su sugerencia de directiva (Tip2) se mostrará al usuario.\n\n✅ Respuesta correcta: D. Cambiar la prioridad de DLP2 a 0"
+},{
+  "id": 112,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los tipos de información confidencial (SITs) mostrados.\n\nUn usuario envía los correos electrónicos Email1, Email2 y Email3 con el contenido indicado.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "112.1",
+      "texto": "SIT1 identificará y coincidirá con el contenido de Email1.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "112.2",
+      "texto": "SIT2 identificará y coincidirá con el contenido de Email2.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "112.3",
+      "texto": "SIT3 identificará y coincidirá con el contenido de Email3.",
+      "respuestaCorrecta": "No"
+    }
+  ],
+  "explicacion": "Afirmación 1: Sí.\nSIT1 usa una expresión regular \"prd:\\d{4}\" con proximidad de caracteres y el elemento de soporte palabra clave \"product\". Email1 contiene \"The product code ... is prd:1234\", por lo que cumple con todos los criterios.\n\nAfirmación 2: Sí.\nSIT2 usa una expresión regular que detecta números de 10 o 12 dígitos y excluye únicamente el valor específico 111-111-1111. Email2 contiene el número 123456789012 (12 dígitos) y el valor 111-111-1111 solo aparece como contacto, no como coincidencia primaria, por lo que el SIT se detecta.\n\nAfirmación 3: No.\nSIT3 usa una función de tarjeta de crédito que requiere la detección de un número de tarjeta completo válido. Email3 solo menciona los últimos cuatro dígitos (\"ends with 0023\") y una fecha de expiración, lo cual no es suficiente para que la función identifique una tarjeta de crédito válida."
+},{
+  "id": 113,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nCreas un nuevo clasificador entrenable.\n\nNecesitas entrenar el clasificador.\n\n¿Qué origen puedes usar para entrenar el clasificador?",
+  "opciones": {
+    "A": "un sitio de Microsoft SharePoint Server local (on‑premises)",
+    "B": "un recurso compartido de Azure Files",
+    "C": "un sitio de Microsoft SharePoint Online",
+    "D": "un recurso compartido de archivos NFS"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Los **clasificadores entrenables de Microsoft Purview** solo admiten contenido de entrenamiento almacenado en **Microsoft SharePoint Online**.\n\nLos documentos de entrenamiento (positivos y negativos) deben colocarse en carpetas específicas de una biblioteca de documentos de SharePoint Online para que el servicio pueda analizarlos y entrenar el modelo.\n\nNo se admiten como origen de entrenamiento:\n• SharePoint Server local (on‑premises)\n• Recursos compartidos de Azure Files\n• Recursos compartidos NFS\n\n✅ Respuesta correcta: **C. un sitio de Microsoft SharePoint Online**"
+},{
+  "id": 114,
+  "pregunta": "Tienes una suscripción de Microsoft 365 que contiene un usuario llamado User1.\n\nCreas una etiqueta de sensibilidad Highly Confidential llamada Label1.\n\nNecesitas impedir que User1 use Microsoft 365 Copilot para resumir contenido que tenga aplicada Label1. La solución debe garantizar que User1 pueda acceder directamente al contenido.\n\n¿Qué tipo de directiva deberías crear?",
+  "opciones": {
+    "A": "cumplimiento de comunicaciones",
+    "B": "retención",
+    "C": "prevención de pérdida de datos (DLP)",
+    "D": "administración de riesgos internos"
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "Para impedir que Microsoft 365 Copilot procese (por ejemplo, resuma) contenido etiquetado como Highly Confidential, sin bloquear el acceso directo del usuario al contenido, se debe utilizar una **directiva de Prevención de pérdida de datos (DLP)**.\n\nLas directivas DLP en Microsoft Purview pueden aplicar controles específicos a interacciones con inteligencia artificial generativa (Copilot), evitando que el contenido protegido se use en prompts o respuestas de Copilot, mientras que los permisos de acceso normales del usuario al archivo permanecen intactos.\n\nLas directivas de cumplimiento de comunicaciones y administración de riesgos internos se usan para monitoreo y detección, no para controlar el uso de contenido por Copilot, y las directivas de retención no afectan el acceso ni el procesamiento por IA.\n\n✅ Respuesta correcta: C. prevención de pérdida de datos (DLP)"
+},{
+  "id": 115,
+  "tipo": "yesno",
+  "pregunta": "Tienes un tenant de Microsoft 365 E5 con los siguientes usuarios:\n\n• User1: Administrador global\n• User2: Administrador de cumplimiento\n\nTienes una directiva de retención llamada Policy1 con la siguiente configuración:\n\n• Retener elementos durante 5 años\n• Ubicaciones: correo electrónico de Exchange y sitios de SharePoint\n\nColocas un **bloqueo de conservación (Preservation Lock)** en Policy1.\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "115.1",
+      "texto": "User1 puede quitar Exchange email de las ubicaciones incluidas en Policy1.",
+      "respuestaCorrecta": "No"
+    },
+    {
+      "id": "115.2",
+      "texto": "User2 puede aumentar el período de retención de Policy1 a siete años.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "115.3",
+      "texto": "User1 puede reducir el período de retención de Policy1 a tres años.",
+      "respuestaCorrecta": "No"
+    }
+  ],
+  "explicacion": "Afirmación 1: No.\nCuando una directiva de retención tiene aplicado un **bloqueo de conservación**, no se pueden quitar ubicaciones existentes (como Exchange Online o SharePoint), independientemente del rol del usuario, incluido Administrador global.\n\nAfirmación 2: Sí.\nEl bloqueo de conservación **sí permite aumentar** el período de retención. User2, como Administrador de cumplimiento, puede ampliar la retención de 5 a 7 años.\n\nAfirmación 3: No.\nEl bloqueo de conservación **no permite reducir** el período de retención una vez establecido. Reducirlo de 5 a 3 años violaría la inmutabilidad de la directiva, incluso para un Administrador global."
+},{
+  "id": 116,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene un usuario llamado User1.\n\nImplementas Microsoft Purview Insider Risk Management.\n\nNecesitas asegurarte de que los eventos de administración de riesgos internos relacionados con User1 sean visibles **solo para usuarios específicos**.\n\n¿Qué deberías crear?",
+  "opciones": {
+    "A": "un grupo de detección (detection group)",
+    "B": "una exclusión global (global exclusion)",
+    "C": "una variante de indicador (indicator variant)",
+    "D": "un grupo de usuarios prioritarios (priority user group)"
+  },
+  "respuestaCorrecta": "D",
+  "explicacion": "En Microsoft Purview Insider Risk Management, los **grupos de usuarios prioritarios (priority user groups)** se utilizan para:\n\n• Limitar la visibilidad de alertas, eventos y casos relacionados con usuarios sensibles\n• Asegurar que solo investigadores o administradores específicos puedan ver la información asociada a esos usuarios\n\nAl agregar a User1 a un **grupo de usuarios prioritarios**, los eventos de Insider Risk Management relacionados con User1 solo serán visibles para los usuarios que tengan permisos para ese grupo, cumpliendo el requisito de acceso restringido.\n\nLas otras opciones no controlan la visibilidad de eventos:\n• Los grupos de detección definen el alcance de las políticas, no la visibilidad.\n• Las exclusiones globales evitan la detección, pero no controlan quién ve los eventos.\n• Las variantes de indicadores solo ajustan umbrales de señales.\n\n✅ Respuesta correcta: **D. un grupo de usuarios prioritarios**"
+},{
+  "id": 117,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nCreas una directiva de retención y la aplicas a los buzones de Microsoft Exchange Online.\n\nNecesitas asegurarte de que las etiquetas de retención se asignen a los elementos del buzón lo antes posible.\n\n¿Qué deberías hacer?",
+  "opciones": {
+    "A": "Desde el portal de Microsoft Purview, crear una directiva de Prevención de pérdida de datos (DLP).",
+    "B": "Desde el portal de Microsoft Purview, crear una directiva de etiquetas.",
+    "C": "Desde Exchange Online PowerShell, ejecutar Start-ManagedFolderAssistant.",
+    "D": "Desde Exchange Online PowerShell, ejecutar Start-RetentionAutoTagLearning."
+  },
+  "respuestaCorrecta": "C",
+  "explicacion": "En Exchange Online, las etiquetas de retención se aplican a los elementos del buzón a través del **Managed Folder Assistant (MFA)**. De forma predeterminada, este proceso se ejecuta según un intervalo programado.\n\nPara forzar que las etiquetas de retención se apliquen **lo antes posible**, debes ejecutar manualmente el cmdlet **Start-ManagedFolderAssistant**, lo que inicia inmediatamente el procesamiento de la directiva de retención en los buzones.\n\nLas demás opciones no aceleran la aplicación de etiquetas de retención en Exchange:\n• Las directivas DLP no aplican etiquetas de retención.\n• Las directivas de etiquetas solo publican etiquetas, no fuerzan su aplicación inmediata.\n• Start-RetentionAutoTagLearning se usa para aprendizaje de etiquetado automático, no para aplicar etiquetas existentes.\n\n✅ Respuesta correcta: C. Desde Exchange Online PowerShell, ejecutar Start-ManagedFolderAssistant."
+},{
+  "id": 118,
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5.\n\nNecesitas crear una etiqueta de sensibilidad llamada Label1. La solución debe garantizar que los usuarios puedan usar Microsoft 365 Copilot para resumir archivos que tengan aplicada Label1.\n\n¿Qué permiso deberías seleccionar para Label1?",
+  "opciones": {
+    "A": "Exportar contenido (EXPORT)",
+    "B": "Copiar y extraer contenido (EXTRACT)",
+    "C": "Editar contenido (DOCEDIT)",
+    "D": "Ver derechos (VIEW)"
+  },
+  "respuestaCorrecta": "B",
+  "explicacion": "Microsoft 365 Copilot requiere el permiso **Copiar y extraer contenido (EXTRACT)** para poder acceder al contenido de un archivo y generar resúmenes.\n\nAunque el permiso VIEW permite abrir y leer el archivo, no es suficiente para que Copilot procese el contenido. Los permisos EDIT y EXPORT no son necesarios para el resumen.\n\nPor lo tanto, para permitir que Copilot resuma archivos con la etiqueta aplicada, Label1 debe conceder el permiso EXTRACT.\n\n✅ Respuesta correcta: B. Copiar y extraer contenido (EXTRACT)"
+},{
+  "id": 119,
+  "pregunta": "Tienes una suscripción de Microsoft 365.\n\nPlaneas retener los siguientes tipos de registros y actividades de auditoría durante los próximos tres años:\n\n• CopilotInteraction: Todas las actividades seleccionadas\n• ComplianceDLPEndpoint: Todas las actividades seleccionadas\n• AzureActiveDirectory: Solo dos actividades seleccionadas (Restablecer contraseña de usuario y Cambiar contraseña de usuario)\n\n¿Cuál es el número mínimo de directivas de retención de auditoría que debes crear para retener **solo** los tipos de registros y actividades seleccionados?",
+  "opciones": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "5"
+  },
+  "respuestaCorrecta": "A",
+  "explicacion": "Una sola directiva de retención de auditoría puede incluir **múltiples tipos de registros** y permitir seleccionar **actividades específicas dentro de cada tipo de registro**.\n\nEn este escenario:\n• CopilotInteraction incluye todas sus actividades.\n• ComplianceDLPEndpoint incluye todas sus actividades.\n• AzureActiveDirectory incluye únicamente dos actividades específicas.\n\nDado que todos los requisitos pueden cumplirse dentro de **una misma directiva**, configurando cuidadosamente los tipos de registros y las actividades incluidas, **solo se necesita una directiva de retención de auditoría**.\n\n✅ Respuesta correcta: A. 1"
+},
+{
+  "id": 120,
+  "tipo": "yesno",
+  "pregunta": "Tienes una suscripción de Microsoft 365 E5 que contiene los siguientes grupos y usuarios:\n\nGrupos:\n• Group1: Grupo de Microsoft 365 (Group1@contoso.com)\n• Dist1: Lista de distribución (Dist1@contoso.com)\n\nUsuarios:\n• User1: Miembro de Group1\n• User2: Miembro de Dist1\n• User3: No es miembro de ningún grupo\n\nCreas las siguientes reglas de flujo de correo (mail flow rules):\n\nRule1:\n- Condición: El destinatario es miembro de Group1\n- Acción: Aplicar Office 365 Message Encryption y protección de derechos\n\nRule2:\n- Condición: El remitente es Dist1@contoso.com\n- Acción: Aplicar Office 365 Message Encryption y protección de derechos\n\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. De lo contrario, selecciona No.",
+  "afirmaciones": [
+    {
+      "id": "120.1",
+      "texto": "Si User2 envía un correo electrónico a User3, el mensaje se cifra automáticamente.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "120.2",
+      "texto": "Si User2 envía un correo electrónico a User1, el mensaje se cifra automáticamente.",
+      "respuestaCorrecta": "Sí"
+    },
+    {
+      "id": "120.3",
+      "texto": "Si User3 envía un correo electrónico a Group1, el mensaje entregado a User1 se cifra automáticamente.",
+      "respuestaCorrecta": "No"
+    }
+  ],
+  "explicacion": "Afirmación 1: Sí.\nUser2 es miembro de la lista de distribución Dist1. Cuando User2 envía un correo, el mensaje se envía con la dirección del remitente Dist1@contoso.com, por lo que se cumple la condición de Rule2 y el mensaje se cifra, independientemente del destinatario.\n\nAfirmación 2: Sí.\nUser2 sigue enviando el mensaje como miembro de Dist1, por lo que Rule2 se aplica. Además, el destinatario (User1) es miembro de Group1, por lo que también coincidiría Rule1. En cualquier caso, el mensaje se cifra automáticamente.\n\nAfirmación 3: No.\nUser3 no es miembro de Dist1, por lo que Rule2 no se aplica. Aunque el correo se envía a Group1, la condición de Rule1 solo evalúa si el destinatario es miembro del grupo, no si el correo se envía a la dirección del grupo. Por tanto, el mensaje no se cifra automáticamente al entregarse a User1."
+}
+]
